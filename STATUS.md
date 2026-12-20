@@ -1,6 +1,6 @@
 # Project status · 20 December 2026
 
-Phase 0 founding materials prepared. Phase 1 awaits founder review. No scientific records, models or running software have been validated. Independent scientific reviewers are needed.
+Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/architecture/0005-preview.md). No scientific records, models or running software have been validated. Independent scientific reviewers are needed.
 
 ## Priorities
 
@@ -25,4 +25,4 @@ After the foundation, expand navigation and independent scenarios. Then reproduc
 
 ## Founding decisions still open
 
-Confirm development database setup, reviewer roles, source eligibility, initial asset rights and scientific comparison criteria. No paid services or proprietary data required for the first demo.
+Confirm reviewer roles, source eligibility, anatomical asset rights and scientific comparison criteria. The [first candidate](docs/science/IHP-Q001.md) remains under review. No paid services or proprietary data required for the first demo.

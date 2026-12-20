@@ -10,6 +10,6 @@ A submission starts as a draft. A maintainer checks rights and structure. An ind
 
 ## Software, teaching and design
 
-Fork the repository, create a branch and open a focused pull request. Explain the change, tests run, limitations, rights and AI involvement. For planning changes, check links and JSON and describe the review performed. No application build exists yet. Keep changes reviewable. No author may be the sole reviewer. Maintainers merge after independent review. Never execute code supplied in an issue.
+Fork the repository, create a branch and open a focused pull request. Explain the change, tests run, limitations, rights and AI involvement. For planning changes, check links and JSON and describe the review performed. For application changes follow the [local checks](docs/LOCAL.md). Keep changes reviewable. No author may be the sole reviewer. Maintainers merge after independent review. Never execute code supplied in an issue.
 
 Disclose the accountable operator or GitHub account, model/version if known, task and human checks for AI-assisted work. Do not include private prompts. Cite original sources. Agreement between models is not replication.

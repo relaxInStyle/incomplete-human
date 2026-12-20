@@ -1,0 +1,165 @@
+from datetime import datetime
+from pathlib import Path
+from uuid import UUID
+
+from fastapi import APIRouter, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .db import engine
+from .ingest import Entity, Question
+from .reference import reference
+
+app = FastAPI(title="Incomplete Human · local catalog", version="0.1.0")
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+)
+api = APIRouter(prefix="/api/v1")
+
+
+class Entry(Entity):
+    id: UUID
+
+
+class Page(BaseModel):
+    items: list[Entry]
+    next_cursor: str | None
+
+
+class Evidence(BaseModel):
+    assertion: UUID
+    revision: int
+    record: UUID
+    statement: str
+    status: str
+    review: str
+    created: datetime
+    entity: UUID
+    locator: str
+    context: str
+    limitation: str
+    release: str
+    source: str
+    checksum: str
+    flagged: bool
+
+
+class Reference(BaseModel):
+    label: str
+    provider: str
+    checked: str
+    version: str
+    scope: str
+
+
+class Detail(Entry):
+    reference: Reference | None
+    history: list[Evidence]
+    questions: list[Question]
+
+
+class Source(BaseModel):
+    id: str
+    label: str
+    rights: str
+    release: str
+    checksum: str
+
+
+def rows(sql, **params):
+    try:
+        with engine.begin() as db:
+            if not db.in_nested_transaction():
+                db.execute(text("SET TRANSACTION READ ONLY"))
+            return [dict(r) for r in db.execute(text(sql), params).mappings()]
+    except SQLAlchemyError:
+        raise HTTPException(503, "Catalog unavailable") from None
+
+
+def one(sql, **params):
+    result = rows(sql, **params)
+    if not result:
+        raise HTTPException(404, "Record unavailable")
+    return result[0]
+
+
+@api.get("/health")
+def health():
+    version = one("SELECT version_num FROM alembic_version")["version_num"]
+    if version != "0002":
+        raise HTTPException(503, "Migration required")
+    return {"ready": True, "schema": version}
+
+
+@api.get("/sources", response_model=list[Source])
+def sources():
+    return rows("SELECT * FROM catalog.public_sources ORDER BY release LIMIT 100")
+
+
+ENTITIES = "SELECT e.* FROM bio.public_entities e WHERE TRUE "
+
+
+@api.get("/entities", response_model=Page)
+def entities(
+    q: str = Query("", max_length=100),
+    cursor: str = Query("", max_length=60),
+    limit: int = Query(20, ge=1, le=100),
+):
+    items = rows(
+        ENTITIES
+        + """AND e.accession>:cursor AND (strpos(lower(e.label),lower(:q))>0
+    OR e.accession=upper(:q) OR e.id::text=:q) ORDER BY e.accession LIMIT :n""",
+        q=q.strip(),
+        cursor=cursor,
+        n=limit + 1,
+    )
+    return {
+        "items": items[:limit],
+        "next_cursor": items[limit - 1]["accession"] if len(items) > limit else None,
+    }
+
+
+QUESTIONS = "SELECT q.id,q.question,q.scope,q.resolution FROM evidence.public_questions q WHERE TRUE "
+
+
+@api.get("/questions", response_model=list[Question])
+def questions():
+    return rows(QUESTIONS + "ORDER BY q.id LIMIT 100")
+
+
+@api.get("/entities/{eid}", response_model=Detail)
+def detail(eid: UUID):
+    entry = one(ENTITIES + "AND e.id=:id", id=eid)
+    return {
+        **entry,
+        "reference": reference(entry["accession"]),
+        "history": rows(
+            "SELECT * FROM evidence.visible WHERE entity=:id ORDER BY revision DESC",
+            id=eid,
+        ),
+        "questions": rows(QUESTIONS + "AND q.entity=:id ORDER BY q.id", id=eid),
+    }
+
+
+@api.get("/assertions/{aid}", response_model=Evidence)
+def assertion(aid: UUID, version: int | None = Query(None, ge=1)):
+    return one(
+        """SELECT * FROM evidence.visible WHERE assertion=:id AND revision=coalesce(:v,revision)
+    ORDER BY revision DESC LIMIT 1""",
+        id=aid,
+        v=version,
+    )
+
+
+@api.get("/evidence/{rid}", response_model=Evidence)
+def evidence(rid: UUID):
+    return one("SELECT * FROM evidence.visible WHERE record=:id", id=rid)
+
+
+app.include_router(api)
+dist = Path(__file__).resolve().parents[2] / "apps/web/dist"
+if dist.is_dir():
+    app.mount("/", StaticFiles(directory=dist, html=True))

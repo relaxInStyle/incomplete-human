@@ -1,0 +1,10 @@
+[project]
+name = "ihp-explorer"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi", "uvicorn", "sqlalchemy>=2", "psycopg[binary]>=3.2", "alembic", "pydantic>=2"]
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff", "mypy"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

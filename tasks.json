@@ -32,10 +32,8 @@
     "acceptance": "Clean setup, empty migration, restore and health tests pass",
     "role": "developer",
     "estimate": "2–4 days",
-    "status": "planned",
-    "depends_on": [
-      "phase-1-approval"
-    ]
+    "status": "in review",
+    "depends_on": []
   },
   {
     "id": "P1-2",
@@ -43,7 +41,7 @@
     "acceptance": "Stable IDs, rejection, rollback and revision history verified",
     "role": "developer",
     "estimate": "2–4 days",
-    "status": "planned",
+    "status": "in review",
     "depends_on": [
       "P1-1"
     ]
@@ -54,7 +52,7 @@
     "acceptance": "Search, exact IDs, evidence, gaps and access checks pass",
     "role": "developer",
     "estimate": "2–3 days",
-    "status": "planned",
+    "status": "in review",
     "depends_on": [
       "P1-2"
     ]
@@ -65,7 +63,7 @@
     "acceptance": "Picking and keyboard selection return the same cited record",
     "role": "developer",
     "estimate": "3–5 days",
-    "status": "planned",
+    "status": "in review",
     "depends_on": [
       "P1-3"
     ]
@@ -76,7 +74,7 @@
     "acceptance": "Independent run, CI, backup restore and correction replay documented",
     "role": "reviewer",
     "estimate": "1–3 days",
-    "status": "planned",
+    "status": "in review",
     "depends_on": [
       "P1-4"
     ]
