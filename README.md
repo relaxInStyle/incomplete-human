@@ -12,6 +12,8 @@ Try the nucleus, search for `GO:0005739`, then select Fibroblast and compare its
 
 ## Start with one question
 
+[Explore epigenetics and RNA](docs/EPIGENETICS.md) through four illustrated lessons, including inherited viral sequences and a human placental study.
+
 Follow a [guided tour of a skin cell and its genome](docs/GENOME.md). Select a structure to learn its function, look inside the nucleus and explore example genes in a human reference sequence.
 
 The optional [Biological Clock Explorer](docs/CLOCKS.md) lets you search and compare local LongevityClaw descriptions. Source data stays outside this repository.

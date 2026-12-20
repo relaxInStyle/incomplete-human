@@ -1,5 +1,14 @@
 [
   {
+    "id": "P1-E",
+    "title": "Explore DNA marks, RNA and inherited viral sequences",
+    "acceptance": "Navigate twelve concepts and check that reference CpGs remain distinct from sample measurements and clock annotations",
+    "role": "educator",
+    "estimate": "1–2 days",
+    "status": "in review",
+    "depends_on": ["P1-G"]
+  },
+  {
     "id": "P1-G",
     "title": "Navigate from tissue and cell functions to reference DNA and clock annotations",
     "acceptance": "Check nuclear and mitochondrial navigation, reference coordinates, DNA pairing, clock links and limitations",

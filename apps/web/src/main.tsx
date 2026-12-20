@@ -25,6 +25,7 @@ import { scene, palette, type Part } from "./scene";
 import "./style.css";
 import { Clocks } from "./Clocks";
 import { Genome } from "./Genome";
+import { Epigenetics } from "./epigenetics/Explorer";
 import { functions } from "./functions";
 
 type Entity = {
@@ -166,6 +167,7 @@ function App() {
           <Orbit /> Explorer
         </span>
         <a href="/?genome">Genome</a>
+        <a href="/?epigenetics">Epigenetics</a>
         <a href="/?clocks">Clocks</a>
         <a href="/docs" target="_blank" rel="noreferrer">
           <Braces /> API <ArrowUpRight size={14} />
@@ -462,7 +464,9 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("clocks") ? (
+  new URLSearchParams(location.search).has("epigenetics") ? (
+    <Epigenetics />
+  ) : new URLSearchParams(location.search).has("clocks") ? (
     <Clocks />
   ) : new URLSearchParams(location.search).has("genome") ? (
     <Genome />
