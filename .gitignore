@@ -15,3 +15,5 @@ data/private/
 *.dump
 *.log
 .local/
+dashboard.html
+dashboard.tmp

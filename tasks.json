@@ -1,5 +1,14 @@
 [
   {
+    "id": "P1-A",
+    "title": "Private GitHub analytics",
+    "acceptance": "Verify scheduled collection, same-day refresh, private report and backup",
+    "role": "maintainer",
+    "estimate": "1 day",
+    "status": "in review",
+    "depends_on": []
+  },
+  {
     "id": "P0-1",
     "title": "Audit one public fibroblast dataset",
     "acceptance": "Record rights, age coverage, donor counts, assay and blockers",
