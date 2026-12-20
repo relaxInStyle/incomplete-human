@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import "./clocks.css";
+import { useLinks, type Link } from "./links";
 
 type Clock = {
   name: string;
@@ -48,7 +49,13 @@ const colors: Record<string, string> = {
   blood_chemistry: "#d3dd7d",
 };
 const fmt = (n: number) => n.toLocaleString("en-US");
-function Card({ clock: c }: { clock: Clock }) {
+function Card({
+  clock: c,
+  links,
+}: {
+  clock: Clock;
+  links: Link[] | undefined;
+}) {
   const mismatch =
     c.row_count !== c.reported ||
     c.reported !== c.indexed + c.intercepts ||
@@ -83,6 +90,28 @@ function Card({ clock: c }: { clock: Clock }) {
             : "No separate intercept row was found."}
         </p>
       )}
+      <h3>Genome examples</h3>
+      {links?.length ? (
+        <>
+          <p>
+            Source annotations matching the teaching selection. These links do
+            not establish causation.
+          </p>
+          <div className="genechips">
+            {links.map((l) => (
+              <a key={l.symbol} href={"/?genome#" + l.symbol}>
+                {l.symbol}
+              </a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p>
+          {links
+            ? "No matching symbol in this small selection."
+            : "Local feature links unavailable."}
+        </p>
+      )}
       <h3>Source citation</h3>
       <p>{c.citation}</p>
       {/^https:\/\/doi\.org\/10\./i.test(c.doi) && (
@@ -94,6 +123,7 @@ function Card({ clock: c }: { clock: Clock }) {
   );
 }
 export function Clocks() {
+  const links = useLinks();
   const [data, set] = useState<Snapshot>(),
     [err, failed] = useState(false);
   const [q, search] = useState(""),
@@ -284,8 +314,18 @@ export function Clocks() {
                     pinned && current && current !== pinned ? "pair" : ""
                   }
                 >
-                  {pinned && <Card clock={pinned} />}
-                  {current && current !== pinned && <Card clock={current} />}
+                  {pinned && (
+                    <Card
+                      clock={pinned}
+                      links={links?.filter((l) => l.clock === pinned.name)}
+                    />
+                  )}
+                  {current && current !== pinned && (
+                    <Card
+                      clock={current}
+                      links={links?.filter((l) => l.clock === current.name)}
+                    />
+                  )}
                 </div>
                 <p className="explain">
                   These catalog entries describe models. Their citations and

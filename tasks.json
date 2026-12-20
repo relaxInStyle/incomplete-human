@@ -1,5 +1,14 @@
 [
   {
+    "id": "P1-G",
+    "title": "Navigate from tissue and cell functions to reference DNA and clock annotations",
+    "acceptance": "Check nuclear and mitochondrial navigation, reference coordinates, DNA pairing, clock links and limitations",
+    "role": "educator",
+    "estimate": "2–3 days",
+    "status": "in review",
+    "depends_on": ["P1-C"]
+  },
+  {
     "id": "P1-C",
     "title": "Explore local biological clock metadata",
     "acceptance": "Reconcile descriptions with indexed counts, replay a private snapshot and compare two records",
