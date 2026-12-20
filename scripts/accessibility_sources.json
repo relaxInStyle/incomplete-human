@@ -1,0 +1,13 @@
+{
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz": "28e7fe22cf1923a6887c7b60e6004c75987f810b8374d4d396021a34ac0410d1",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseNhdfadPkRep1.narrowPeak.gz": "9103b9a763e5356c711a39b710acb6a86059c46fc092adb43dd0a5b66804fd2d",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseNhdfadPkRep2.narrowPeak.gz": "1408911062dbbab0d7cb026799e36e7258f6c34f05ff9807148866f0a0586d0d",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseHffPkRep1.narrowPeak.gz": "123e545444eb9931538a54c719e44bad98aad032a9ee89abb5510b1a9382e101",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseHffPkRep2.narrowPeak.gz": "505a6a7119a5788fb918e7e4cc162bceb109efc3d9b2cd7189d3b2492699d7d1",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k04me1Pk.broadPeak.gz": "e204ee4ea1ab1c8591564cd717faee0c44c6aade32777990a0afe58a78aabb97",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k4me3StdPk.broadPeak.gz": "2db1f11139435890a371dca886c462a042c0340c9f9b801baaf2823ddb85e1cd",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k9acStdPk.broadPeak.gz": "79e219f24e62aaa29a23edec819b12c5892b8982e6a4816d408cc38293357861",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k09me3Pk.broadPeak.gz": "2a8042e66ebacb9465d37408f599ba4f76d9a1d819f9d0fe5a46f39c9a5f28f3",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k27acStdPk.broadPeak.gz": "dd95157c80d0c7bca91035354bc1eec605ba915bf92214620bfa6437a9cca79e",
+  "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneNhdfadH3k27me3StdPk.broadPeak.gz": "f595417b0106062eedb109e2cc550e6918254f7115e77e0af28a5ed8c34f097f"
+}

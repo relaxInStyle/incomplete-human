@@ -165,6 +165,9 @@ export function Histones() {
         <div className="hrow htitle">
           <h1>Histones & TET enzymes</h1>
           <nav className="htabs">
+            <a href={mark ? "/?access" : "/?access#" + key}>
+              Chromatin accessibility
+            </a>
             <a href="#H3K4me3" aria-current={mark ? "page" : undefined}>
               Histone H3
             </a>
