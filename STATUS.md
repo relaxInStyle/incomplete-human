@@ -4,6 +4,8 @@ Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/ar
 
 ## Priorities
 
+- **P1-H** [Histones and TET enzymes](docs/HISTONES.md) — Six marks across three H3 lysines and three TET gene views. Scientific review pending.
+
 - **P1-E** [Epigenetics and RNA](docs/EPIGENETICS.md) — Four teaching modules connected to reference excerpts and local clock annotations. Content review pending.
 
 - **P1-G** [Cell functions and genome](docs/GENOME.md) — Local teaching preview with reference excerpts, an illustrative nucleus and exact clock annotations. Independent content review pending.

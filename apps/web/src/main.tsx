@@ -25,6 +25,7 @@ import { scene, palette, type Part } from "./scene";
 import "./style.css";
 import { Clocks } from "./Clocks";
 import { Genome } from "./Genome";
+import { Histones } from "./histones/Histones";
 import { Epigenetics } from "./epigenetics/Explorer";
 import { functions } from "./functions";
 
@@ -359,6 +360,11 @@ function App() {
                 </section>
               )}
               <h3>{lesson.title}</h3>
+              {part === "nucleus" && (
+                <a className="deeper" href="/?histones">
+                  Explore histone H3 & TET <ChevronRight />
+                </a>
+              )}
               <p>{lesson.role}</p>
               <details className="reference">
                 <summary>How it works</summary>
@@ -464,7 +470,9 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("epigenetics") ? (
+  new URLSearchParams(location.search).has("histones") ? (
+    <Histones />
+  ) : new URLSearchParams(location.search).has("epigenetics") ? (
     <Epigenetics />
   ) : new URLSearchParams(location.search).has("clocks") ? (
     <Clocks />

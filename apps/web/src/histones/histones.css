@@ -1,0 +1,276 @@
+.hist {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 20% -10%, #193b45, transparent 55%), #09161f;
+}
+.hwrap {
+  max-width: 1410px;
+  padding: 26px 3.6vw;
+  margin: auto;
+}
+.hrow,
+.htabs,
+.hlegend,
+.hpath {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.hrow {
+  justify-content: space-between;
+}
+.hist h1 {
+  font-size: clamp(27px, 3vw, 39px);
+  margin: 7px 0;
+}
+.hwrap > small,
+.hist b {
+  color: var(--mint);
+}
+.hintro {
+  margin: 6px 0 20px;
+  max-width: 890px;
+  font-size: 15px;
+}
+.hgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(345px, 1fr);
+  gap: 18px;
+}
+.hbox {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #294450;
+  background: #0f202d;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.hist h2 {
+  font-size: 21px;
+  margin: 12px 0 7px;
+}
+.hrow h2 {
+  margin: 0;
+}
+.hbox a {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.htabs {
+  margin: 13px 0;
+}
+.htabs a,
+.hist button {
+  margin: 0;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #172d3b;
+  border: 1px solid #315060;
+  color: #c8d8e2;
+}
+.hist button:hover,
+.htabs a:hover {
+  background: #28505a;
+  text-decoration: none;
+}
+.htabs a[aria-current],
+.hist button[aria-pressed="true"] {
+  color: #86ead6;
+  background: #164440;
+  border-color: #3f907d;
+}
+.hsites button {
+  flex: 1;
+  font-weight: 600;
+}
+.hsites button[aria-pressed="true"],
+.hseq button[aria-pressed="true"] {
+  color: #1f1e24;
+  background: #ffbc84;
+  border-color: #ffbc84;
+}
+.hcta {
+  padding: 11px 14px;
+  border: 1px solid #39746b;
+  background: #163634;
+  border-radius: 9px;
+  justify-content: space-between;
+  width: 100%;
+}
+.hbox .hmuted,
+.structure p {
+  font-size: 13px;
+  color: #a6baca;
+}
+.structure {
+  display: flex;
+  flex-direction: column;
+}
+.structure p {
+  margin-bottom: 0;
+}
+.hview {
+  position: relative;
+  min-height: 330px;
+  flex: 1;
+  background: radial-gradient(ellipse, #1a3847, #071622);
+  border-radius: 11px;
+  margin: 15px 0;
+}
+.hview p {
+  padding: 20px;
+}
+.hcanvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.hcontrols {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  gap: 5px;
+}
+.hcontrols button {
+  padding: 7px;
+}
+.hsolo {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 12px;
+}
+.hlegend button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.hlegend button[aria-pressed="true"] {
+  background: #172d3b;
+  border-color: #315060;
+  color: white;
+}
+.hlegend button[aria-pressed="false"] {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.hlegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.hseq {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 4px;
+  margin: 18px 0;
+}
+.hseq div,
+.hseq button {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 7px 0;
+  background: #1d3341;
+  color: #dfebf2;
+  font:
+    16px Consolas,
+    monospace;
+  border-radius: 6px;
+}
+.hseq button {
+  color: #ffc48e;
+  border-color: #b98058;
+  font-weight: bold;
+}
+.hseq span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.hclock {
+  overflow-wrap: anywhere;
+}
+.hpath {
+  margin: 22px 0;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 18px;
+}
+.hpath div {
+  position: relative;
+  flex: 1;
+  padding: 18px 2px;
+  background: #173444;
+  border-radius: 10px;
+  text-align: center;
+}
+.hpath span {
+  display: block;
+  font-size: 12px;
+  color: #b1c4d4;
+}
+.hpath svg {
+  position: absolute;
+  right: -18px;
+  top: 40%;
+  color: #a1bbcd;
+}
+@media (max-width: 990px) {
+  .hgrid {
+    grid-template-columns: 1fr;
+  }
+  .hseq {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+  }
+  .hist header {
+    gap: 10px;
+  }
+  .hist .brand {
+    font-size: 0;
+  }
+}
+@media (max-width: 600px) {
+  .hwrap {
+    padding: 18px 10px;
+  }
+  .hbox {
+    padding: 13px;
+  }
+  .hseq {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .hview {
+    min-height: 300px;
+  }
+  .hist .brand {
+    display: none;
+  }
+  .hist header {
+    gap: 6px;
+  }
+  .hpath {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hpath div:nth-child(2) svg {
+    display: none;
+  }
+  .hlegend {
+    gap: 4px;
+  }
+  .hlegend button {
+    padding: 5px;
+  }
+  .htabs a {
+    padding: 8px 10px;
+  }
+  .hrow h2 {
+    font-size: 18px;
+  }
+  .hcontrols button {
+    padding: 5px;
+  }
+}
