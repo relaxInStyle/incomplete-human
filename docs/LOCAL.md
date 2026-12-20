@@ -61,3 +61,4 @@ As the dev owner run `pg_dump -Fc --no-acl -d ihp_dev -f /private/path/catalog.d
 ## CI activation
 
 The [workflow template](explorer-ci.yml.example) is inactive. A maintainer with workflow permission can review the actions, pin trusted versions and add it as .github/workflows/explorer.yml in a separate pull request. Run the local checks until that workflow is active.
+With the preview running and the test connection configured, run `uv run --frozen python scripts/verify.py` from the repository root for a combined local check. The optional [offline model check](science/model-check.md) is separate.
