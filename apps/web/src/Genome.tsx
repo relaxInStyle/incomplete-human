@@ -473,6 +473,11 @@ export function Genome() {
                           </a>
                         </>
                       )}
+                      {symbol !== "MT-CO1" && (
+                        <a href={"/?access#" + symbol}>
+                          View {symbol} accessibility · hg19 <ArrowUpRight />
+                        </a>
+                      )}
                     </section>
                     <section className="genbox hitlist">
                       <h2>Clock annotations {hits && "· " + hits.length}</h2>

@@ -26,6 +26,7 @@ import "./style.css";
 import { Clocks } from "./Clocks";
 import { Genome } from "./Genome";
 import { Histones } from "./histones/Histones";
+import { Access } from "./Access";
 import { Epigenetics } from "./epigenetics/Explorer";
 import { functions } from "./functions";
 
@@ -361,6 +362,11 @@ function App() {
               )}
               <h3>{lesson.title}</h3>
               {part === "nucleus" && (
+                <a className="deeper" href="/?access">
+                  Chromatin accessibility <ChevronRight />
+                </a>
+              )}
+              {part === "nucleus" && (
                 <a className="deeper" href="/?histones">
                   Explore histone H3 & TET <ChevronRight />
                 </a>
@@ -470,7 +476,9 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("histones") ? (
+  new URLSearchParams(location.search).has("access") ? (
+    <Access />
+  ) : new URLSearchParams(location.search).has("histones") ? (
     <Histones />
   ) : new URLSearchParams(location.search).has("epigenetics") ? (
     <Epigenetics />

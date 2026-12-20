@@ -1,5 +1,14 @@
 [
   {
+    "id": "P1-CHR",
+    "title": "Compare chromatin accessibility and histone peaks across fibroblast experiments",
+    "acceptance": "Verify hg19 anchors, peak inspection, original files, export and missing-data behavior",
+    "role": "educator",
+    "estimate": "1–2 days",
+    "status": "in review",
+    "depends_on": ["P1-H"]
+  },
+  {
     "id": "P1-H",
     "title": "Explore nucleosome structure, histone H3 and TET enzymes",
     "acceptance": "Separate unresolved sites from measured coordinates and check six mark views and three TET genome links",

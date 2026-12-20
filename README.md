@@ -12,6 +12,8 @@ Try the nucleus, search for `GO:0005739`, then select Fibroblast and compare its
 
 ## Start with one question
 
+[Explore chromatin accessibility](docs/ACCESSIBILITY.md) across 30 genes with ten ENCODE tracks, source files and BED export.
+
 [Explore histone H3 and TET enzymes](docs/HISTONES.md) with a rotatable nucleosome and a numbered H3 tail.
 
 [Explore epigenetics and RNA](docs/EPIGENETICS.md) through four illustrated lessons, including inherited viral sequences and a human placental study.
