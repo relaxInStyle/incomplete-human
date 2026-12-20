@@ -24,3 +24,7 @@ Read the [contribution guide](CONTRIBUTING.md) before posting. Use only public, 
 [Founding vision](VISION.md) · [Architecture and decisions](DESIGN.md) · [Roadmap](STATUS.md) · [Security](SECURITY.md)
 
 [Reuse and licensing status](RIGHTS.md)
+
+## Governance proposals for review
+
+[Software](LICENSE) · [Scientific content](DATA_LICENSE.md) · [Voluntary 1% principle](COMMERCIAL_RECIPROCITY.md) · [Privacy](PRIVACY_POLICY.md)
