@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-20",
+  "provider": "EMBL-EBI Ontology Lookup Service",
+  "scope": "Identifier and preferred label only. No scientific finding or geometry validated.",
+  "rights": "Links only. Redistribution of upstream files has not been assessed.",
+  "versions": {
+    "CL": "http://purl.obolibrary.org/obo/cl/releases/2026-11-13/cl.owl",
+    "GO": "http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn",
+    "UBERON": "http://purl.obolibrary.org/obo/uberon/releases/2026-11-05/uberon.owl"
+  },
+  "terms": {
+    "CL:0000057": "fibroblast",
+    "GO:0005634": "nucleus",
+    "GO:0005739": "mitochondrion",
+    "GO:0005737": "cytoplasm",
+    "UBERON:0002067": "dermis"
+  }
+}

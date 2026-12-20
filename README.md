@@ -6,7 +6,9 @@ What do we know about the human body? Where does the evidence stop? Help us buil
 
 Our goal is an interactive human explorer where a learner can travel from skin to a single cell and a researcher can follow the same path to a measurement, inspect conflicting results and reproduce a comparison. Eventually, validated models could let us compare experimental scenarios side by side.
 
-**Phase 0 · Founding and design.** This repository contains the plan and the first research question. There is no working simulator, validated dataset or clinical tool yet.
+**Phase 1 · Local preview.** [Run the explorer](docs/LOCAL.md) to rotate a schematic fibroblast, select a structure, inspect its identifier and trace a synthetic record through a correction. No biological simulation, patient records or validated study results are included.
+
+Try the nucleus, search for `GO:0005739`, then select Fibroblast and compare its two revisions. [Read the design](docs/architecture/0005-preview.md) or [review the candidate study](docs/science/IHP-Q001.md).
 
 ## Start with one question
 

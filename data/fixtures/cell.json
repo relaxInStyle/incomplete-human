@@ -1,0 +1,46 @@
+{
+  "release": "cell-demo-1",
+  "entities": [
+    {
+      "accession": "CL:0000057",
+      "label": "Fibroblast",
+      "kind": "Cell",
+      "scene": "cell",
+      "description": "The entire branching shape in this illustration represents a single fibroblast."
+    },
+    {
+      "accession": "GO:0005634",
+      "label": "Nucleus",
+      "kind": "Organelle",
+      "scene": "nucleus",
+      "description": "The large violet structure near the center represents the nucleus."
+    },
+    {
+      "accession": "GO:0005739",
+      "label": "Mitochondrion",
+      "kind": "Organelle",
+      "scene": "mito",
+      "description": "Each folded amber shape represents one mitochondrion. All share this reference term."
+    },
+    {
+      "accession": "GO:0005737",
+      "label": "Cytoplasm",
+      "kind": "Cell component",
+      "scene": "cyto",
+      "description": "The translucent interior around the nucleus represents cytoplasm."
+    },
+    {
+      "accession": "UBERON:0002067",
+      "label": "Dermis",
+      "kind": "Tissue",
+      "scene": "dermis",
+      "description": "The surrounding fibers suggest a tissue setting. This view does not reconstruct a skin sample."
+    }
+  ],
+  "question": {
+    "id": "IHP-Q001",
+    "question": "Which differences in gene expression are associated with donor age in human dermal fibroblasts?",
+    "scope": "Proposed · No study imported",
+    "resolution": "Compare compatible donor groups and check the result in an independent cohort."
+  }
+}
