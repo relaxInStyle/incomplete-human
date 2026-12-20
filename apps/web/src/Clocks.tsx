@@ -186,6 +186,7 @@ export function Clocks() {
         <a href="/">
           <Orbit /> Cell explorer
         </a>
+        <a href="/?epigenetics">Epigenetics</a>
       </header>
       <div className="clockwrap">
         <div className="clocktitle">

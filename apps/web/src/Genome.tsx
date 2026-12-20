@@ -236,6 +236,9 @@ export function Genome() {
           The Incomplete Human Project
         </div>
         <a href={mt ? "/#mito" : "/#nucleus"}>Cell explorer</a>
+        <a href={"/?epigenetics&gene=" + encodeURIComponent(symbol)}>
+          Epigenetics
+        </a>
         <a href="/?clocks">Clocks</a>
       </header>
       <div className="genwrap">
@@ -375,6 +378,13 @@ export function Genome() {
                         <ArrowUpRight />
                       </a>
                     </section>
+                    <a
+                      className="deeper"
+                      href={"/?epigenetics&gene=" + encodeURIComponent(symbol)}
+                    >
+                      Inspect CpGs and RNA for {symbol}
+                      <ChevronRight />
+                    </a>
                     <Sequence key={symbol} gene={gene} />
                   </div>
                   <div className="rightgen">
