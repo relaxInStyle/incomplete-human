@@ -1,0 +1,238 @@
+.clockpage {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 25% -30%, #153d42, transparent 60%), #09161f;
+}
+.clockwrap {
+  max-width: 1650px;
+  margin: auto;
+  padding: 28px 3vw;
+}
+.clocktitle,
+.compare,
+.filters,
+.modalities,
+.clocktitle small,
+.inspection summary,
+.clockcard dl div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.clocktitle,
+.compare,
+.clockcard dl div {
+  justify-content: space-between;
+}
+.clocktitle {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.clocktitle small,
+.compare button,
+.nothing button {
+  color: var(--mint);
+}
+.clocktitle h1 {
+  font-size: clamp(25px, 2.5vw, 40px);
+  margin: 9px 0 0;
+}
+.clocktitle > span {
+  color: #acc1cd;
+  font-variant-numeric: tabular-nums;
+}
+.clocklayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(350px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.catalog,
+.inspection {
+  background: #0e1f2a;
+  border: 1px solid #29404c;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.filters,
+.modalities {
+  flex-wrap: wrap;
+  padding: 18px 18px 0;
+}
+.filters label {
+  flex: 1;
+  min-width: 180px;
+}
+.filters select {
+  flex: 0 1 auto;
+  padding: 9px;
+  border: 1px solid #314654;
+  background: #0b1720;
+  border-radius: 8px;
+}
+.modalities {
+  gap: 7px;
+  padding: 14px 18px 18px;
+}
+.modalities button {
+  font-size: 12px;
+  color: #c1d4df;
+  border: 1px solid #2c4656;
+  border-radius: 24px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+.modalities i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.clockpage button[aria-pressed="true"] {
+  background: #17403f;
+  color: #8bf4dd;
+}
+.clockrow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(112px, 1fr) 45px 70px;
+  gap: 10px;
+  padding: 13px 18px;
+  text-align: left;
+  border-bottom: 1px solid #223745;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.clockrow span:last-child {
+  text-align: right;
+}
+.clockrow span:first-child {
+  font-weight: 600;
+}
+.colhead {
+  color: #a3bcca;
+  background: #152d3b;
+  font-size: 12px;
+}
+.clocklist {
+  max-height: max(300px, calc(100dvh - 425px));
+  overflow: auto;
+}
+.clocklist button:focus-visible {
+  outline-offset: -3px;
+}
+.inspection {
+  padding: 20px;
+  overflow-wrap: anywhere;
+  max-height: max(510px, calc(100dvh - 227px));
+  overflow: auto;
+}
+.compare button {
+  padding: 6px;
+  border-radius: 6px;
+}
+.clockcard small {
+  margin-top: 20px;
+}
+.clockcard h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 8px 0;
+}
+.clockcard dl {
+  border-block: 1px solid #304451;
+  padding: 10px 0;
+  margin-bottom: 6px;
+}
+.clockcard dl div {
+  padding: 4px 0;
+  font-size: 13px;
+  color: #aac2cf;
+}
+.clockcard dd {
+  color: white;
+  font-weight: 600;
+  margin: 0;
+}
+.clockcard p,
+.inspection details {
+  font-size: 13px;
+}
+.inspection .explain {
+  font-size: 12px;
+  color: #9bb1bf;
+}
+.inspection summary {
+  color: var(--mint);
+  border-top: 1px solid #304451;
+  padding-top: 15px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pair h2 {
+  font-size: 17px;
+}
+.pair dl div {
+  display: block;
+}
+.pair .clockcard + .clockcard {
+  border-left: 1px solid #304451;
+  padding-left: 12px;
+}
+.nothing {
+  padding: 25px;
+}
+.nothing button {
+  padding: 8px 0;
+}
+@media (max-width: 1020px) {
+  .clocklayout {
+    grid-template-columns: 1fr;
+  }
+  .clocklist {
+    max-height: 330px;
+  }
+  .inspection {
+    max-height: none;
+  }
+}
+@media (max-width: 600px) {
+  .clockpage .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .clockwrap {
+    padding: 18px 10px;
+  }
+  .clockrow {
+    grid-template-columns: 1fr 44px 55px;
+    padding: 12px;
+    gap: 6px;
+  }
+  .clockrow span:nth-child(2) {
+    display: none;
+  }
+  .filters label {
+    min-width: 100%;
+  }
+  .filters select {
+    flex: 1;
+  }
+  .filters,
+  .modalities {
+    padding-inline: 11px;
+  }
+  .inspection {
+    padding: 14px;
+  }
+  .pair h2 {
+    font-size: 15px;
+  }
+  .clocktitle {
+    margin-bottom: 12px;
+  }
+}

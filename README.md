@@ -12,6 +12,8 @@ Try the nucleus, search for `GO:0005739`, then select Fibroblast and compare its
 
 ## Start with one question
 
+The optional [Biological Clock Explorer](docs/CLOCKS.md) lets you search and compare local LongevityClaw descriptions. Source data stays outside this repository.
+
 [Which differences in gene expression in human skin fibroblasts are associated with donor age?](QUESTIONS.md) We want to know which observations hold up in an independent study and where the evidence runs out. A well-documented reason we cannot compare two studies is a useful contribution.
 
 ## Join the project
