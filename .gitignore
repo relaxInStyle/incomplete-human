@@ -1,0 +1,17 @@
+.env*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+node_modules/
+dist/
+data/raw/
+data/private/
+*.h5ad
+*.fastq*
+*.vcf*
+*.gguf
+*.dump
+*.log
+.local/

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "P0-1",
+    "title": "Audit one public fibroblast dataset",
+    "acceptance": "Record rights, age coverage, donor counts, assay and blockers",
+    "role": "curator",
+    "estimate": "1–3 days",
+    "status": "open",
+    "depends_on": []
+  },
+  {
+    "id": "P0-2",
+    "title": "Review the first question",
+    "acceptance": "Define eligible comparisons and independent replication criteria",
+    "role": "scientific reviewer",
+    "estimate": "1–2 days",
+    "status": "open",
+    "depends_on": []
+  },
+  {
+    "id": "P0-3",
+    "title": "Review the explorer path",
+    "acceptance": "Sketch keyboard and visual paths from skin to evidence with unknown states",
+    "role": "educator",
+    "estimate": "1 day",
+    "status": "open",
+    "depends_on": []
+  },
+  {
+    "id": "P1-1",
+    "title": "Bootstrap isolated local development",
+    "acceptance": "Clean setup, empty migration, restore and health tests pass",
+    "role": "developer",
+    "estimate": "2–4 days",
+    "status": "planned",
+    "depends_on": [
+      "phase-1-approval"
+    ]
+  },
+  {
+    "id": "P1-2",
+    "title": "Import one synthetic record twice",
+    "acceptance": "Stable IDs, rejection, rollback and revision history verified",
+    "role": "developer",
+    "estimate": "2–4 days",
+    "status": "planned",
+    "depends_on": [
+      "P1-1"
+    ]
+  },
+  {
+    "id": "P1-3",
+    "title": "Serve typed read-only records",
+    "acceptance": "Search, exact IDs, evidence, gaps and access checks pass",
+    "role": "developer",
+    "estimate": "2–3 days",
+    "status": "planned",
+    "depends_on": [
+      "P1-2"
+    ]
+  },
+  {
+    "id": "P1-4",
+    "title": "Connect schematic to evidence",
+    "acceptance": "Picking and keyboard selection return the same cited record",
+    "role": "developer",
+    "estimate": "3–5 days",
+    "status": "planned",
+    "depends_on": [
+      "P1-3"
+    ]
+  },
+  {
+    "id": "P1-5",
+    "title": "Reproduce from clean checkout",
+    "acceptance": "Independent run, CI, backup restore and correction replay documented",
+    "role": "reviewer",
+    "estimate": "1–3 days",
+    "status": "planned",
+    "depends_on": [
+      "P1-4"
+    ]
+  }
+]
