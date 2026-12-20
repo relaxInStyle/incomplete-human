@@ -224,6 +224,7 @@ export function Epigenetics() {
         </div>
         <a href="/#nucleus">Cell explorer</a>
         <a href="/?genome">Genome</a>
+        <a href="/?histones">Histones</a>
         <a href="/?clocks">Clocks</a>
       </header>
       <div className="epwrap">
@@ -275,6 +276,16 @@ export function Epigenetics() {
             <small>Concept {step + 1} of 3</small>
             <h2>{title}</h2>
             <p>{text}</p>
+            {topic.id === "demethylation" && (
+              <a href="/?histones#TET1">
+                Compare TET1, TET2 and TET3 <ChevronRight />
+              </a>
+            )}
+            {topic.id === "methylation" && (
+              <a href="/?histones">
+                Explore H3K4, H3K9 and H3K27 <ChevronRight />
+              </a>
+            )}
             <div className="epnote">
               <b>What can we conclude?</b>
               <p>{topic.note}</p>

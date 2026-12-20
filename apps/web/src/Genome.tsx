@@ -476,6 +476,11 @@ export function Genome() {
                     </section>
                     <section className="genbox hitlist">
                       <h2>Clock annotations {hits && "· " + hits.length}</h2>
+                      {/^TET[123]$/.test(symbol) && (
+                        <a href={"/?histones#" + symbol}>
+                          Explore {symbol} and DNA oxidation <ArrowUpRight />
+                        </a>
+                      )}
                       {symbol !== "ELOVL2" && (
                         <button
                           className="deeper"

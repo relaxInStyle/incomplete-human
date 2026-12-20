@@ -39,6 +39,9 @@ SYMBOLS = [
     "TP53",
     "COL1A2",
     "KLF14",
+    "TET1",
+    "TET2",
+    "TET3",
 ]
 
 
@@ -56,7 +59,7 @@ def get(path):
     raise RuntimeError("Unavailable")
 
 
-def build():
+def build(reuse=False):
     OUT.mkdir(parents=True, exist_ok=True)
     release = get("info/data")["releases"][0]
     with urlopen(BANDS, timeout=15) as response:
@@ -67,8 +70,17 @@ def build():
         if re.fullmatch(r"chr([1-9]|1[0-9]|2[0-2]|X|Y)", chrom):
             bands.setdefault(chrom[3:], []).append([int(start), int(end), band, stain])
     assert len(bands) == 24
+    existing = OUT / "genome.json"
+    cached = {}
+    if reuse and existing.exists():
+        old = json.loads(existing.read_text(encoding="utf8"))
+        if old["release"] == release:
+            cached = {g["symbol"]: g for g in old["genes"]}
     genes = []
     for symbol in SYMBOLS:
+        if symbol in cached:
+            genes.append(cached[symbol])
+            continue
         item = get("lookup/symbol/homo_sapiens/" + symbol)
         assert item["display_name"] == symbol and item["assembly_name"] == "GRCh38"
         chrom = item["seq_region_name"]
@@ -99,4 +111,8 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reuse-release", action="store_true")
+    build(parser.parse_args().reuse_release)

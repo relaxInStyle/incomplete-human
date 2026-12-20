@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import "./clocks.css";
+import { marks } from "./histones/content";
 import { useLinks, type Link } from "./links";
 
 type Clock = {
@@ -67,6 +68,14 @@ function Card({
       </small>
       <h2>{c.name}</h2>
       <p>{c.description}</p>
+      {c.modality === "histone_mark" &&
+        marks
+          .filter((m) => c.description.split(" ")[0] === m.code)
+          .map((m) => (
+            <a key={m.code} href={"/?histones#" + m.code}>
+              Explore {m.code} on histone H3 <ArrowUpRight />
+            </a>
+          ))}
       <dl>
         {[
           ["Reported count", c.reported],
