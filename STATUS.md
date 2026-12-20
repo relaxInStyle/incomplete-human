@@ -4,6 +4,8 @@ Phase 0 founding materials prepared. Phase 1 awaits founder review. No scientifi
 
 ## Priorities
 
+- **P1-A** [Private GitHub analytics](analytics/README.md) — Daily collection and local reporting tested. Review privacy, backup coverage and reporting limitations before using figures in grant applications.
+
 Work is listed in priority order within each phase. [Task records](tasks.json) include estimates, dependencies and suggested roles. All tasks are unassigned. Estimates are planning ranges.
 
 - **P0-1** Audit one public fibroblast dataset — Record rights, age coverage, donor counts, assay and blockers.
