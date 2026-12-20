@@ -24,6 +24,8 @@ import {
 import { scene, palette, type Part } from "./scene";
 import "./style.css";
 import { Clocks } from "./Clocks";
+import { Genome } from "./Genome";
+import { functions } from "./functions";
 
 type Entity = {
   id: string;
@@ -74,6 +76,7 @@ function App() {
     ),
     [query, search] = useState("");
   const [hidden, hide] = useState<Part[]>([]);
+  const [inside, enter] = useState(false);
   const [detail, show] = useState<Detail>(),
     [solo, isolate] = useState(false),
     [revision, revise] = useState(0);
@@ -83,8 +86,10 @@ function App() {
   const host = useRef<HTMLDivElement>(null),
     view = useRef<ReturnType<typeof scene> | null>(null);
   const current = entries.find((x) => x.scene === part);
+  const lesson = functions[part];
   const evidence = detail?.history[revision];
   function select(p: Part) {
+    enter(false);
     hide((old) => old.filter((x) => x !== p));
     if (location.hash !== "#" + p) history.pushState(null, "", "#" + p);
     pick(p);
@@ -93,6 +98,7 @@ function App() {
   }
   useEffect(() => {
     function navigate() {
+      enter(false);
       pick(order.find((p) => location.hash === "#" + p) ?? "cell");
       revise(0);
       toggle(false);
@@ -121,6 +127,9 @@ function App() {
   useEffect(() => {
     view.current?.update(part, solo, hidden);
   }, [part, solo, hidden]);
+  useEffect(() => {
+    view.current?.interior(inside);
+  }, [inside]);
   useEffect(() => {
     if (!current) return;
     let active = true;
@@ -156,6 +165,7 @@ function App() {
         <span className="active">
           <Orbit /> Explorer
         </span>
+        <a href="/?genome">Genome</a>
         <a href="/?clocks">Clocks</a>
         <a href="/docs" target="_blank" rel="noreferrer">
           <Braces /> API <ArrowUpRight size={14} />
@@ -186,7 +196,7 @@ function App() {
             />
           </label>
           <section className="list">
-            <small>Skin · cellular view</small>
+            <small>Dermis · tissue and cell</small>
             {filtered.map((e) => (
               <div className="layer" key={e.id}>
                 <button
@@ -197,7 +207,7 @@ function App() {
                   <i style={{ background: palette[e.scene] }} />
                   {e.label}
                 </button>
-                {!fallback && !solo && (
+                {!fallback && !solo && !inside && (
                   <button
                     className="eye"
                     aria-label={
@@ -244,7 +254,12 @@ function App() {
         <section className="viewport">
           <div ref={host} className="canvas" />
           <div className="crumb">
-            Human <ChevronRight /> Skin <ChevronRight /> {current?.label}
+            Skin <ChevronRight /> Dermis{" "}
+            {part !== "dermis" && (
+              <>
+                <ChevronRight /> {current?.label}
+              </>
+            )}
           </div>
           <div className="badge">
             <Box /> Illustrative 3D · not to scale
@@ -255,6 +270,15 @@ function App() {
             </div>
           ) : (
             <>
+              {part === "nucleus" && (
+                <button
+                  className="insideToggle"
+                  aria-pressed={inside}
+                  onClick={() => enter(!inside)}
+                >
+                  {inside ? "Return to cell" : "Look inside nucleus"}
+                </button>
+              )}
               <div className="tools">
                 {tool("Zoom in", <Plus />, () => view.current?.zoom(0.8))}
                 {tool("Zoom out", <Minus />, () => view.current?.zoom(1.25))}
@@ -269,27 +293,36 @@ function App() {
                   </small>
                   <h1>{current?.label}</h1>
                 </div>
-                <button
-                  className="isolate"
-                  aria-pressed={solo}
-                  onClick={() => {
-                    if (solo) hide([]);
-                    isolate(!solo);
-                  }}
-                >
-                  <Focus />
-                  {solo ? "Show all" : "Isolate"}
-                </button>
+                {inside ? (
+                  <a className="insideLink" href="/?genome#COL1A1">
+                    Genome <ChevronRight />
+                  </a>
+                ) : (
+                  <button
+                    className="isolate"
+                    aria-pressed={solo}
+                    onClick={() => {
+                      if (solo) hide([]);
+                      isolate(!solo);
+                    }}
+                  >
+                    <Focus />
+                    {solo ? "Show all" : "Isolate"}
+                  </button>
+                )}
               </div>
               <div className="hint">
-                <Scan /> Drag to rotate · Scroll to zoom · Click to inspect
+                <Scan />{" "}
+                {inside
+                  ? "Chromatin strands · Gold nucleolus · Schematic"
+                  : "Drag to rotate · Scroll to zoom · Click to inspect"}
               </div>
             </>
           )}
         </section>
         <article id="inspector" aria-live="polite">
           <h2>
-            <BookOpen /> Evidence
+            <BookOpen /> Function & evidence
           </h2>
           {detail && detail.id === current?.id && (
             <>
@@ -304,6 +337,38 @@ function App() {
                 rel="noreferrer"
               >
                 {detail.accession} <ExternalLink size={13} />
+              </a>
+              {inside && (
+                <section className="innerLesson">
+                  <h3>Inside the nucleus</h3>
+                  <p>
+                    The colored threads represent chromatin. The gold nucleolus
+                    helps assemble ribosomes. Rings represent pores in the
+                    nuclear envelope. The drawing does not map the position or
+                    number of chromosomes.
+                  </p>
+                  <a
+                    href="https://www.genome.gov/genetics-glossary/Nucleolus"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    NHGRI · Nucleolus <ExternalLink />
+                  </a>
+                </section>
+              )}
+              <h3>{lesson.title}</h3>
+              <p>{lesson.role}</p>
+              <details className="reference">
+                <summary>How it works</summary>
+                <p>{lesson.mechanism}</p>
+              </details>
+              <a href={lesson.source} target="_blank" rel="noreferrer">
+                {lesson.label}
+                <ExternalLink />
+              </a>
+              <a className="deeper" href={"/?genome#" + lesson.gene}>
+                {lesson.next}
+                <ChevronRight />
               </a>
               <p>{detail.description}</p>
               {detail.reference && (
@@ -397,5 +462,11 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("clocks") ? <Clocks /> : <App />,
+  new URLSearchParams(location.search).has("clocks") ? (
+    <Clocks />
+  ) : new URLSearchParams(location.search).has("genome") ? (
+    <Genome />
+  ) : (
+    <App />
+  ),
 );

@@ -4,6 +4,8 @@ Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/ar
 
 ## Priorities
 
+- **P1-G** [Cell functions and genome](docs/GENOME.md) — Local teaching preview with reference excerpts, an illustrative nucleus and exact clock annotations. Independent content review pending.
+
 - **P1-C** [Biological Clock Explorer](docs/CLOCKS.md) — Local metadata adapter, filters and comparison in review. Scientific validation and redistribution review remain open.
 
 Work is listed in priority order within each phase. [Task records](tasks.json) include estimates, dependencies and suggested roles. All tasks are unassigned. Estimates are planning ranges.

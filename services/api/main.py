@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import datetime
 from pathlib import Path
@@ -178,6 +179,29 @@ def clocks():
             for r in data
         ],
     }
+
+
+LOCAL = Path(__file__).resolve().parents[2] / "data/private"
+
+
+@api.get("/genome")
+def genome():
+    file = LOCAL / "genome.json"
+    if not file.is_file():
+        raise HTTPException(404, "Reference selection not installed")
+    return json.loads(file.read_text(encoding="utf8"))
+
+
+@api.get("/clock-links")
+def clock_links():
+    file = LOCAL / "gene_links.json"
+    if os.getenv("IHP_LOCAL_CLOCKS") != "1" or not file.is_file():
+        raise HTTPException(404, "Local links unavailable")
+    data = json.loads(file.read_text(encoding="utf8"))
+    source = one("SELECT files FROM clocks.local_catalog LIMIT 1")["files"]
+    if source.get("unified_aging_clocks.parquet") != data["sha256"]:
+        raise HTTPException(409, "Refresh links against the active clock release")
+    return data["links"]
 
 
 app.include_router(api)

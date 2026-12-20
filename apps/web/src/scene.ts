@@ -223,6 +223,56 @@ export function scene(host: HTMLDivElement, onPick: (part: Part) => void) {
       collagen,
     );
   }
+  // A separate conceptual view. These strands carry no inferred locus positions.
+  const inside = new T.Group();
+  inside.visible = false;
+  world.add(inside);
+  const shell = new T.Mesh(
+    new T.SphereGeometry(1, 72, 48),
+    mat("#9677ea", 0.14),
+  );
+  shell.scale.set(1.08, 0.82, 0.75);
+  inside.add(shell);
+  const nucleolus = new T.Mesh(
+    new T.SphereGeometry(0.18, 36, 24),
+    mat("#ffac61"),
+  );
+  nucleolus.position.set(-0.22, 0.06, 0.29);
+  inside.add(nucleolus);
+  const threads = ["#68e6d6", "#b299ff", "#67bafa", "#e4a8eb"].map((color) =>
+    mat(color),
+  );
+  for (let i = 0; i < 16; i++) {
+    const a = (i * tau) / 16;
+    const pts = Array.from({ length: 78 }, (_, j) => {
+      const t = j / 77,
+        phi = a + 0.25 * Math.sin(t * 12) + 0.075 * Math.sin(t * 54 + i);
+      const r =
+        0.55 + 0.18 * Math.sin(22 * t + 2 * i) + 0.095 * Math.cos(t * 63);
+      return v(
+        1.1 * r * Math.cos(phi),
+        0.84 * r * Math.sin(phi),
+        0.31 * Math.cos(t * 7 + i) + 0.07 * Math.sin(t * 57),
+      );
+    });
+    inside.add(
+      new T.Mesh(
+        new T.TubeGeometry(new T.CatmullRomCurve3(pts), 235, 0.0105, 6, false),
+        threads[i % 4],
+      ),
+    );
+  }
+  const poreGeo = new T.TorusGeometry(0.03, 0.009, 6, 16),
+    poreMat = mat("#d4bcff", 0.6);
+  for (let i = 0; i < 92; i++) {
+    const z = 1 - ((i + 0.5) * 2) / 92,
+      r = Math.sqrt(1 - z * z),
+      a = i * 2.39996;
+    const pore = new T.Mesh(poreGeo, poreMat);
+    pore.position.set(1.08 * r * Math.cos(a), 0.82 * r * Math.sin(a), 0.75 * z);
+    pore.lookAt(pore.position.clone().multiplyScalar(2));
+    inside.add(pore);
+  }
   function draw() {
     renderer.render(world, camera);
   }
@@ -239,7 +289,13 @@ export function scene(host: HTMLDivElement, onPick: (part: Part) => void) {
   }
   function reset() {
     controls.target.set(0, 0, 0);
-    camera.position.set(0, 0, Math.max(12, 15.7 / camera.aspect));
+    camera.position.set(
+      0,
+      0,
+      inside.visible
+        ? Math.max(4.5, 4.2 / camera.aspect)
+        : Math.max(12, 15.7 / camera.aspect),
+    );
     controls.update();
     draw();
   }
@@ -259,6 +315,7 @@ export function scene(host: HTMLDivElement, onPick: (part: Part) => void) {
     start = [e.clientX, e.clientY];
   };
   canvas.onpointerup = (e) => {
+    if (inside.visible) return;
     if (Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5) return;
     const rect = canvas.getBoundingClientRect(),
       ray = new T.Raycaster();
@@ -279,6 +336,17 @@ export function scene(host: HTMLDivElement, onPick: (part: Part) => void) {
     if (pick) onPick(pick.object.parent!.name as Part);
   };
   return {
+    interior: (enabled: boolean) => {
+      inside.visible = enabled;
+      model.visible = !enabled;
+      canvas.setAttribute(
+        "aria-label",
+        enabled
+          ? "Schematic cutaway of the nucleus"
+          : "Rotatable schematic of a fibroblast",
+      );
+      reset();
+    },
     update,
     reset,
     zoom: (factor: number) => {
@@ -289,7 +357,7 @@ export function scene(host: HTMLDivElement, onPick: (part: Part) => void) {
     dispose: () => {
       observer.disconnect();
       controls.dispose();
-      model.traverse((o) => {
+      world.traverse((o) => {
         if (o instanceof T.Mesh) {
           o.geometry.dispose();
           o.material.dispose();
