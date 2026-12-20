@@ -123,3 +123,43 @@ def test_api(isolated):
         == get("entities").json()["items"]
         == []
     )
+
+
+def test_local_clocks(isolated, monkeypatch):
+    from services.api.clocks import ingest
+
+    monkeypatch.delenv("IHP_LOCAL_CLOCKS", raising=False)
+    url = "/api/v1/clocks"
+    assert client.get(url).status_code == 404
+    payload = {
+        "files": {
+            "clock_descriptions.parquet": "aa" * 32,
+            "unified_aging_clocks.parquet": "bb" * 32,
+        },
+        "entries": [
+            {
+                "name": "Synthetic",
+                "description": "Test only",
+                "modality": "example",
+                "model_modality": "example",
+                "year": 2020,
+                "reported": 3,
+                "indexed": 2,
+                "intercepts": 1,
+                "row_count": 3,
+                "citation": "Fixture",
+                "doi": "Unavailable",
+            }
+        ],
+    }
+    assert ingest(payload, 1)[0] == "imported"
+    assert ingest(payload, 1)[0] == "unchanged"
+    assert client.get(url).status_code == 404
+    monkeypatch.setenv("IHP_LOCAL_CLOCKS", "1")
+    assert client.get(url).json()["entries"] == payload["entries"]
+    payload["entries"][0]["year"] = 2021
+    assert ingest(payload, 1)[0] == "imported"
+    assert isolated.scalar(text("select count(*) from clocks.snapshot")) == 2
+    assert client.get(url).json()["entries"] == payload["entries"]
+    with pytest.raises(ValueError):
+        ingest({**payload, "entries": payload["entries"] * 2}, 2)

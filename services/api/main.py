@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID
@@ -9,6 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .clocks import Catalog
 from .db import engine
 from .ingest import Entity, Question
 from .reference import reference
@@ -89,7 +91,7 @@ def one(sql, **params):
 @api.get("/health")
 def health():
     version = one("SELECT version_num FROM alembic_version")["version_num"]
-    if version != "0002":
+    if version != "0003":
         raise HTTPException(503, "Migration required")
     return {"ready": True, "schema": version}
 
@@ -157,6 +159,25 @@ def assertion(aid: UUID, version: int | None = Query(None, ge=1)):
 @api.get("/evidence/{rid}", response_model=Evidence)
 def evidence(rid: UUID):
     return one("SELECT * FROM evidence.visible WHERE record=:id", id=rid)
+
+
+@api.get("/clocks", response_model=Catalog)
+def clocks():
+    if os.getenv("IHP_LOCAL_CLOCKS") != "1":
+        raise HTTPException(404, "Local catalog disabled")
+    data = rows("SELECT * FROM clocks.local_catalog ORDER BY lower(name),name")
+    if not data:
+        raise HTTPException(404, "No clock snapshot loaded")
+    first = data[0]
+    return {
+        "files": first["files"],
+        "loaded": first["loaded"],
+        "snapshot": first["snapshot"],
+        "entries": [
+            {k: r[k] for k in r if k not in ("files", "loaded", "snapshot")}
+            for r in data
+        ],
+    }
 
 
 app.include_router(api)

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { scene, palette, type Part } from "./scene";
 import "./style.css";
+import { Clocks } from "./Clocks";
 
 type Entity = {
   id: string;
@@ -155,6 +156,7 @@ function App() {
         <span className="active">
           <Orbit /> Explorer
         </span>
+        <a href="/?clocks">Clocks</a>
         <a href="/docs" target="_blank" rel="noreferrer">
           <Braces /> API <ArrowUpRight size={14} />
         </a>
@@ -394,4 +396,6 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  new URLSearchParams(location.search).has("clocks") ? <Clocks /> : <App />,
+);
