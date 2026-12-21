@@ -4,6 +4,8 @@ Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/ar
 
 ## Priorities
 
+- **P2-W** [Local research workspace](docs/WORKSPACE.md) — Browser-local drafts, history, branches and source links. Account isolation and conversational assistance remain open.
+
 - **P1-CHR** [Chromatin accessibility](docs/ACCESSIBILITY.md) — Local hg19 DNase and histone tracks. Transcript selection and interpretation await review.
 
 - **P1-H** [Histones and TET enzymes](docs/HISTONES.md) — Six marks across three H3 lysines and three TET gene views. Scientific review pending.

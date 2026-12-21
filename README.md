@@ -4,6 +4,8 @@
 
 What do we know about the human body? Where does the evidence stop? Help us build a public map of both.
 
+Read the [project vision](VISION.md) or try the [local research workspace](docs/WORKSPACE.md) to save a question, compare scenarios and export a Markdown draft.
+
 Our goal is an interactive human explorer where a learner can travel from skin to a single cell and a researcher can follow the same path to a measurement, inspect conflicting results and reproduce a comparison. Eventually, validated models could let us compare experimental scenarios side by side.
 
 **Phase 1 · Local preview.** [Run the explorer](docs/LOCAL.md) to rotate a schematic fibroblast, select a structure, inspect its identifier and trace a synthetic record through a correction. No biological simulation, patient records or validated study results are included.

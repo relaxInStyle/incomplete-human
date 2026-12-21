@@ -11,6 +11,14 @@ Much of this knowledge, however, remains scattered across thousands of databases
 
 Our objective is to connect that knowledge and make it accessible, understandable and computationally useful.
 
+## A conversation that can become a project
+
+Someone worried about hair loss should be able to ask a question in everyday language and follow the explanation into a hair follicle. A scientist should be able to bring a Markdown proposal, challenge its assumptions and inspect the original measurements. Both deserve sources they can open, explanations they can question and a clear account of what the evidence supports.
+
+Conversation will guide the visual explorer. IHP will ask for missing context, turn a discussion into an editable research question and let the user check its interpretation before running an analysis. Personal health questions call for accessible education and appropriate clinical guidance. A hypothetical experiment cannot tell an individual what treatment is safe for them.
+
+Projects will preserve the question, original notes, sources, decisions, model versions and results. Researchers should be able to save, resume, branch, export and compare their work. Private projects and activity histories belong under the user's control. Sharing, public attribution and use for model training require separate choices. We intend to record the actions needed to reproduce a result while minimizing sensitive information and providing retention and deletion controls.
+
 ## How will it work?
 
 Imagine opening a computer program that displays a three-dimensional human body.
@@ -51,7 +59,11 @@ A researcher could investigate questions such as:
 
 The system would allow researchers to follow these changes across biological scales, compare scenarios and identify promising directions for real-world laboratory research.
 
-Computational experiments would complement, not replace, physical experimentation.
+The two views share a starting state, scale and timeline. The left follows a reference course over time. The right follows the scenario. A reference can change with age too. A researcher should always be able to ask what was held constant, what changed and how each difference was obtained.
+
+We will begin by replaying published comparisons at their actual observation times. In hypothesis mode, the same views will show evidence, assumptions and competing explanations. A third mode will run models within independently tested limits. A blank measurement must never turn into a zero or an invented trajectory. Evidence for separate ingredients cannot establish the effects of a combination.
+
+An aging indicator may reflect damage, adaptation or a consequence of another process. Each readout should identify its inputs, tissue, population, source and validation limits. We will distinguish measurements, calculated scores and predictions, and preserve disagreement among clocks. A younger score alone cannot demonstrate improved health.
 
 ## Why call it incomplete?
 
@@ -65,6 +77,16 @@ Where scientific understanding is uncertain, the system will communicate that un
 
 The project will never need to be considered finished. It will improve as humanity's understanding improves.
 
+## A living network of evidence
+
+Imagine every publication contributing to a continuously updated network of scientific knowledge. Our ambition is to index every discoverable paper, starting with biology and medicine. We will link versions, datasets, corrections, retractions and negative findings. We will retain full text only where permitted and publish coverage gaps.
+
+One paper may support several observations and leave its main explanation in doubt. We will track individual claims, their exact sources, scope, dependencies, disagreements and independent replications. Ten models citing one cohort still draw on one cohort.
+
+When evidence changes, a versioned algorithm should flag affected claims, recompute applicable measures and explain the difference. Researchers can revisit a saved analysis under the new evidence while preserving the original. Quality grades must not be multiplied as probabilities. A numerical forecast needs a defined outcome, dependency assumptions and evidence of calibration on independent data. High scores can prioritize review. Scientific acceptance requires independent scrutiny.
+
+The map of open questions will distinguish an incomplete search from an unmeasured outcome, a null result and conflicting findings. Each gap should lead to a useful next question. Which uncertainty affects the most other conclusions? What observation could distinguish competing explanations?
+
 ## The role of artificial intelligence
 
 Artificial intelligence will help organize scientific knowledge, interpret research publications, identify relationships between discoveries, construct computational models and generate testable hypotheses.
@@ -72,6 +94,14 @@ Artificial intelligence will help organize scientific knowledge, interpret resea
 Human researchers and AI systems will be able to contribute to the project under common scientific validation standards.
 
 AI-generated predictions will not automatically be accepted as scientific facts. Evidence, transparency, reproducibility and independent validation will remain fundamental requirements.
+
+Shared instructions and a planned Model Context Protocol (MCP) interface will let authorized agents find open questions, retrieve sources and submit attributed drafts. Deterministic software will handle identifiers, arithmetic, permissions and revision history. Models can help interpret language and propose connections. Candidate resources include Arc State, Evo 2, CellGemma and AlphaFold Kinome. Each needs a documented scope, license and independent evaluation for its intended use.
+
+## LIFE, a companion project
+
+LIFE is our proposal for a continuously running research assistant. Its curiosity will be guided by the open questions in IHP. It will look for missing records, retrieve permitted public material, check identifiers and duplicates, and place attributed drafts in a staging area for review. It should seek evidence against a hypothesis as actively as evidence for it.
+
+The design favors local models through Ollama. An optional OpenRouter free-model route would require explicit configuration and public, permitted inputs. Private workspaces stay outside the collection loop. Continuous operation will need source-specific limits, checkpoints, retries, duplicate protection, a visible activity log, a stop control and a review queue. LIFE must never approve its own discoveries. This is a future project.
 
 ## Who will benefit?
 

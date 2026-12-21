@@ -1,0 +1,20 @@
+[
+  {
+    "id": "22955617",
+    "title": "The accessible chromatin landscape of the human genome",
+    "topic": "Chromatin",
+    "route": "/?access#COL1A1"
+  },
+  {
+    "id": "38243142",
+    "title": "Causality-enriched epigenetic age uncouples damage and adaptation",
+    "topic": "Aging",
+    "route": "/?clocks"
+  },
+  {
+    "id": "21106759",
+    "title": "Histone H3K27ac separates active from poised enhancers and predicts developmental state",
+    "topic": "Histones",
+    "route": "/?histones#H3K27ac"
+  }
+]

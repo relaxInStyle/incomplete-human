@@ -1,5 +1,14 @@
 [
   {
+    "id": "P2-W",
+    "title": "Save and compare local research drafts",
+    "acceptance": "Check persistence, branching, Markdown import and export, source links and deletion",
+    "role": "developer",
+    "estimate": "1–2 days",
+    "status": "in review",
+    "depends_on": []
+  },
+  {
     "id": "P1-CHR",
     "title": "Compare chromatin accessibility and histone peaks across fibroblast experiments",
     "acceptance": "Verify hg19 anchors, peak inspection, original files, export and missing-data behavior",
