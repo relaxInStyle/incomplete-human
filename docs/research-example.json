@@ -1,0 +1,48 @@
+{
+  "id": "draft-col1a1-1",
+  "revision": 1,
+  "review": "unreviewed",
+  "credit": {
+    "operator": "relaxInStyle",
+    "assistant": "GPT-6.3 Astra",
+    "data": "UCSC RefGene and ENCODE UW DNase"
+  },
+  "question": "Do both NHDF-Ad DNase replicate files contain a peak at the selected COL1A1 transcript start?",
+  "scope": "Human adult dermal fibroblasts, hg19 chr17, NM_000088. No time course or treatment comparison.",
+  "search": "2026-12-20, three archived files only. No literature review or independent cohort search.",
+  "manifest": "../scripts/accessibility_sources.json",
+  "rights": "Link only. Review source terms before redistribution.",
+  "claims": [
+    {
+      "id": "anchor",
+      "revision": 1,
+      "kind": "computed",
+      "source": "refGene.txt.gz",
+      "value": "NM_000088 minus strand, zero-based start base 48278991"
+    },
+    {
+      "id": "coverage",
+      "revision": 1,
+      "kind": "computed",
+      "depends_on": [
+        "anchor@1"
+      ],
+      "intervals": [
+        [
+          "wgEncodeUwDnaseNhdfadPkRep1.narrowPeak.gz",
+          48278920,
+          48279070
+        ],
+        [
+          "wgEncodeUwDnaseNhdfadPkRep2.narrowPeak.gz",
+          48278960,
+          48279110
+        ]
+      ],
+      "result": "2 of 2 files cover that base. Either file lacking coverage would refute the claim.",
+      "limits": "Shared experiment. No estimate of expression, age effects or independent donor replication."
+    }
+  ],
+  "next_question": "Does an independent comparable dermal fibroblast dataset show coverage at the same transcript start?",
+  "verification": "Checked against source files. Independent review pending."
+}

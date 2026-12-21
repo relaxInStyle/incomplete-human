@@ -4,6 +4,8 @@ People and authorized AI agents are welcome. Search existing issues first. Choos
 
 ## Research
 
+See [research instructions and a worked example](docs/RESEARCH_AGENTS.md) for preparing a claim with traceable dependencies.
+
 Use the research issue template for published or original public results, null findings, hypotheses and corrections. Link a stable public record or permitted reproducibility package. Report only shareable aggregate results. Keep unpublished, sensitive, controlled or identifying material off GitHub, including logs and prompts. Never upload patient records, individual genomes or restricted papers.
 
 A submission starts as a draft. A maintainer checks rights and structure. An independent qualified human reviewer checks source fidelity, methods, context, conflicting evidence and independence. Computational claims also need runnable instructions, versioned inputs and verification. Record decisions and reasons on the issue. Inclusion does not establish truth. Link corrections to the original claim and flag affected outputs. Appeal by linking new evidence and requesting a second reviewer.
