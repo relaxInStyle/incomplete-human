@@ -27,6 +27,7 @@ import { Clocks } from "./Clocks";
 import { Genome } from "./Genome";
 import { Histones } from "./histones/Histones";
 import { Access } from "./Access";
+import { Workspace } from "./Workspace";
 import { Epigenetics } from "./epigenetics/Explorer";
 import { functions } from "./functions";
 
@@ -160,7 +161,7 @@ function App() {
   );
   return (
     <>
-      <header>
+      <header className="home-nav">
         <div className="brand">
           <Atom size={31} />
           The Incomplete Human Project
@@ -168,6 +169,7 @@ function App() {
         <span className="active">
           <Orbit /> Explorer
         </span>
+        <a href="/?projects">Projects</a>
         <a href="/?genome">Genome</a>
         <a href="/?epigenetics">Epigenetics</a>
         <a href="/?clocks">Clocks</a>
@@ -476,7 +478,9 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("access") ? (
+  new URLSearchParams(location.search).has("projects") ? (
+    <Workspace />
+  ) : new URLSearchParams(location.search).has("access") ? (
     <Access />
   ) : new URLSearchParams(location.search).has("histones") ? (
     <Histones />

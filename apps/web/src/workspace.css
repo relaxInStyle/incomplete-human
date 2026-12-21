@@ -1,0 +1,137 @@
+.notebook fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.wgrid,
+.wpair {
+  display: grid;
+  grid-template-columns: minmax(225px, 26%) minmax(0, 1fr);
+  gap: 18px;
+}
+.wgrid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notebook input,
+.notebook textarea,
+.wpair > div {
+  padding: 13px;
+  border-radius: 9px;
+  background: #091822;
+  border: 1px solid #345365;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+}
+.notebook textarea,
+.notebook .wtitle {
+  width: 100%;
+  display: block;
+  resize: vertical;
+}
+.notebook .wtitle {
+  font-size: 22px;
+  font-weight: 600;
+}
+.notebook button,
+.notebook .htabs a {
+  font-size: 13px;
+  gap: 6px;
+}
+.notebook .htabs {
+  gap: 6px;
+}
+.notebook .htabs button {
+  padding: 8px 11px;
+}
+.notebook .wsave {
+  background: #75e5cf;
+  color: #06212b;
+  font-weight: 700;
+}
+.notebook .wsave:hover {
+  color: white;
+}
+.notebook .import,
+.notebook .wfile {
+  display: block;
+  margin: 10px 0;
+  text-align: left;
+  width: 100%;
+}
+.notebook .import input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.notebook .wfile small {
+  display: block;
+  color: #a3b9c9;
+}
+.wpair {
+  grid-template-columns: 1fr 1fr;
+}
+.wpair > div {
+  border-top: 3px solid #77decd;
+}
+.wpair > div + div {
+  border-color: #bea3f7;
+}
+.notebook p {
+  white-space: pre-wrap;
+}
+.notebook .wsource {
+  border-top: 1px solid #355063;
+  padding-top: 8px;
+}
+.notebook .wsource > a {
+  gap: 8px;
+}
+.notebook [role="status"] {
+  color: #ffd29a;
+}
+.notebook button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 760px) {
+  .wgrid,
+  .wpair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notebook .hbox {
+    padding: 13px;
+  }
+  .notebook header {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .notebook .brand {
+    font-size: 14px;
+  }
+  .notebook .hwrap {
+    padding: 14px;
+  }
+  .notebook .hrow {
+    gap: 6px;
+  }
+}
+@media (max-width: 1050px) {
+  .home-nav {
+    gap: 10px;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 14px;
+  }
+  .home-nav .brand {
+    width: 100%;
+  }
+  .home-nav a {
+    margin: 0;
+    font-size: 12px;
+  }
+}
