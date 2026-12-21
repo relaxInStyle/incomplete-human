@@ -1,5 +1,14 @@
 [
   {
+    "id": "P2-A",
+    "title": "Offer local model assistance and user-supplied cloud credentials",
+    "acceptance": "Check provider isolation, explicit message submission, attribution, key clearing and export boundaries",
+    "role": "developer",
+    "estimate": "1–2 days",
+    "status": "in review",
+    "depends_on": ["P2-W"]
+  },
+  {
     "id": "P2-W",
     "title": "Save and compare local research drafts",
     "acceptance": "Check persistence, branching, Markdown import and export, source links and deletion",

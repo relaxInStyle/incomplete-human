@@ -4,7 +4,8 @@ Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/ar
 
 ## Priorities
 
-- **P2-W** [Local research workspace](docs/WORKSPACE.md) — Browser-local drafts, history, branches and source links. Account isolation and conversational assistance remain open.
+- **P2-A** [Research assistant](docs/WORKSPACE.md#ask-a-model) — Optional Ollama or one-request Anthropic and OpenRouter keys. Cloud routing tested with mock responses only.
+- **P2-W** [Local research workspace](docs/WORKSPACE.md) — Browser-local drafts, history, branches and source links. Account isolation remains open.
 
 - **P1-CHR** [Chromatin accessibility](docs/ACCESSIBILITY.md) — Local hg19 DNase and histone tracks. Transcript selection and interpretation await review.
 
