@@ -26,10 +26,10 @@ Expect five entities, six synthetic revisions and an unchanged second import. To
 
 ## Serve
 
-Create a separate LOGIN role ihp_reader with a private password, grant CONNECT on ihp_dev and set its default_transaction_read_only to on. As the database owner run `psql -v ON_ERROR_STOP=1 -f scripts/reader.sql`. Configure the reader password in the local password file.
+Back up the existing database before upgrading to revision 0004. Create a separate LOGIN role ihp_workspace with a private password and CONNECT on ihp_dev. As the database owner run `psql -v ON_ERROR_STOP=1 -f scripts/workspace.sql`. Configure the workspace password in the local password file. The role can read selected catalog views and write to workspace tables. The previous ihp_reader role stays read-only. Do not use the database owner to serve requests.
 
 ```powershell
-$env:PGUSER='ihp_reader'
+$env:PGUSER='ihp_workspace'
 uv run --frozen uvicorn services.api.main:app --host 127.0.0.1 --port 8711 --no-access-log
 ```
 

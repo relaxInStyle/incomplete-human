@@ -15,6 +15,7 @@ from .assistant import router as assistant_router
 from .clocks import Catalog
 from .db import engine
 from .ingest import Entity, Question
+from .projects import router as project_router
 from .reference import reference
 
 app = FastAPI(title="Incomplete Human · local catalog", version="0.1.0")
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 api = APIRouter(prefix="/api/v1")
 api.include_router(assistant_router)
+api.include_router(project_router)
 
 
 class Entry(Entity):
@@ -94,7 +96,7 @@ def one(sql, **params):
 @api.get("/health")
 def health():
     version = one("SELECT version_num FROM alembic_version")["version_num"]
-    if version != "0003":
+    if version != "0004":
         raise HTTPException(503, "Migration required")
     return {"ready": True, "schema": version}
 
@@ -184,6 +186,18 @@ def clocks():
 
 
 LOCAL = Path(__file__).resolve().parents[2] / "data/private"
+
+
+@api.get("/publications")
+def publications():
+    if os.getenv("IHP_LOCAL_CLOCKS") != "1":
+        raise HTTPException(404, "Local catalog disabled")
+    return rows("""WITH normalized AS (
+        SELECT replace(lower(doi),'%2f','/') AS doi,citation,name FROM clocks.local_catalog
+        ) SELECT substr(doi,17) AS doi,min(citation) AS citation,
+        array_agg(name ORDER BY name) AS clocks FROM normalized
+        WHERE doi ~* '^https://doi[.]org/10[.][0-9]{4,9}/[-a-zA-Z0-9._;()/:]+$'
+        GROUP BY substr(doi,17) ORDER BY min(citation)""")
 
 
 @api.get("/genome")

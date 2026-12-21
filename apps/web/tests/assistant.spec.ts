@@ -14,7 +14,7 @@ test("cloud send requires review and omits the project", async ({ page }) => {
   });
   await page.goto("/?projects");
   await page.getByLabel("Project title").fill("Private project");
-  await page.locator("summary").first().click();
+  await page.locator(".assistant summary").click();
   await page.getByLabel("AI provider").selectOption("openrouter");
   const input = page.getByLabel("Provider API key");
   await input.fill(key);
@@ -38,7 +38,7 @@ test("cloud send requires review and omits the project", async ({ page }) => {
 test("local assistant live", async ({ page }) => {
   test.skip(!process.env.IHP_OLLAMA_CHECK, "Optional local Ollama");
   await page.goto("/?projects");
-  await page.locator("summary").first().click();
+  await page.locator(".assistant summary").click();
   await page
     .getByLabel("Assistant message")
     .fill("In one sentence, what is a research question?");
