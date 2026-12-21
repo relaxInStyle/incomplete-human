@@ -1,5 +1,14 @@
 [
   {
+    "id": "P2-L",
+    "title": "Version two reprogramming literature batches and test extraction",
+    "acceptance": "Check sources, clinical scope, corrections, duplicate imports, passage rights and CSL export",
+    "role": "researcher",
+    "estimate": "2–4 days",
+    "status": "in review",
+    "depends_on": ["P2-R"]
+  },
+  {
     "id": "P2-R",
     "title": "Connect account projects, research tools and publication evidence",
     "acceptance": "Check ownership, stale edits, key reuse, retrieval, DOI coverage and grouped evidence updates",

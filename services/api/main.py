@@ -96,7 +96,7 @@ def one(sql, **params):
 @api.get("/health")
 def health():
     version = one("SELECT version_num FROM alembic_version")["version_num"]
-    if version != "0004":
+    if version != "0005":
         raise HTTPException(503, "Migration required")
     return {"ready": True, "schema": version}
 
@@ -186,6 +186,15 @@ def clocks():
 
 
 LOCAL = Path(__file__).resolve().parents[2] / "data/private"
+
+
+@api.get("/studies")
+def studies():
+    if os.getenv("IHP_LOCAL_CLOCKS") != "1":
+        raise HTTPException(404, "Local research collection disabled")
+    return rows(
+        "SELECT * FROM literature.current ORDER BY batch,(finding->>'method'='chemical') DESC,pmid"
+    )
 
 
 @api.get("/publications")

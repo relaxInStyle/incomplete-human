@@ -26,7 +26,7 @@ Expect five entities, six synthetic revisions and an unchanged second import. To
 
 ## Serve
 
-Back up the existing database before upgrading to revision 0004. Create a separate LOGIN role ihp_workspace with a private password and CONNECT on ihp_dev. As the database owner run `psql -v ON_ERROR_STOP=1 -f scripts/workspace.sql`. Configure the workspace password in the local password file. The role can read selected catalog views and write to workspace tables. The previous ihp_reader role stays read-only. Do not use the database owner to serve requests.
+Back up the existing database before upgrading to revision 0005. Create a separate LOGIN role ihp_workspace with a private password and CONNECT on ihp_dev. As the database owner run `psql -v ON_ERROR_STOP=1 -f scripts/workspace.sql`. Configure the workspace password in the local password file. The role can read selected catalog and literature views and write to workspace tables. The previous ihp_reader role stays read-only. Do not use the database owner to serve requests.
 
 ```powershell
 $env:PGUSER='ihp_workspace'
