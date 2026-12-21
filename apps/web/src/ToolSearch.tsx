@@ -38,7 +38,7 @@ export function ToolSearch({ include }: { include: (s: string) => void }) {
       words.some((w) => s.toLowerCase().includes(w));
     const results: Hit[] = [];
     let missing = 0;
-    for (const path of ["genome", "publications", "clocks"]) {
+    for (const path of ["genome", "studies", "publications", "clocks"]) {
       try {
         const r = await fetch("/api/v1/" + path);
         if (!r.ok) throw Error();
@@ -59,6 +59,22 @@ export function ToolSearch({ include }: { include: (s: string) => void }) {
                   "-" +
                   g.end,
                 url: "/?genome#" + g.symbol,
+              });
+        } else if (path === "studies") {
+          for (const s of d)
+            if (matches(JSON.stringify([s.csl, s.finding])))
+              results.push({
+                label: "PMID " + s.pmid,
+                text:
+                  "Unreviewed abstract digest · " +
+                  s.finding.population +
+                  " · " +
+                  s.finding.finding +
+                  " Limit: " +
+                  s.finding.limit +
+                  " " +
+                  s.finding.relationship,
+                url: s.provenance.source,
               });
         } else if (path === "publications") {
           for (const p of d)

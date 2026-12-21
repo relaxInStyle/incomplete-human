@@ -1,0 +1,142 @@
+{
+  "30450724": {
+    "population": "human cells during reprogramming",
+    "method": "reanalysis",
+    "outcome": "Epigenetic age and somatic identity",
+    "finding": "The authors found that methylation age declined on a different time course from the loss of somatic gene expression.",
+    "limit": "The proposed separation of these processes does not establish a clinically safe treatment window.",
+    "result": "signal",
+    "doi": "10.1111/acel.12877",
+    "text_hash": "a7cacc07a9c0fc8c6fbf44303433ce3f8d9f659177964746d3d42c7d25a1dff9",
+    "span": [
+      755,
+      796
+    ]
+  },
+  "35235716": {
+    "population": "naturally aged mice",
+    "method": "factor",
+    "outcome": "Multi-tissue methylation and serum metabolites",
+    "finding": "Investigators reported shifts toward younger reference patterns in methylation across several tissues and in some circulating metabolites.",
+    "limit": "These molecular measurements do not quantify lasting functional improvement or lifespan.",
+    "result": "signal",
+    "doi": "10.1111/acel.13578",
+    "text_hash": "ad8dbe55a58f68cad86fca80d3176dd4b76c4706c0c541b152715d12b974ceaa",
+    "span": [
+      717,
+      751
+    ]
+  },
+  "37118377": {
+    "population": "physiologically aging wild-type mice",
+    "method": "factor",
+    "outcome": "Skin, kidney and molecular age",
+    "finding": "The study reported tissue-dependent changes in older mice, including clock shifts and lower expression of stress-related genes.",
+    "limit": "The study does not establish human safety. Check dataset overlap before combining with later reanalyses.",
+    "result": "signal",
+    "doi": "10.1038/s43587-022-00183-2",
+    "text_hash": "cf93cb49325511d0a43fa3f097b5d69953173f771100bc118b31343b6ba94cff",
+    "span": [
+      570,
+      585
+    ]
+  },
+  "39259812": {
+    "population": "mouse models and human fibroblasts",
+    "method": "factor",
+    "outcome": "Survival, wound healing and gene expression",
+    "finding": "The study reported longer survival in mice. Human fibroblasts showed lower inflammatory gene expression without a corresponding change in cell-cycle genes.",
+    "limit": "Mouse survival and human cell expression are different endpoints. The human cells provide no clinical survival estimate.",
+    "result": "mixed",
+    "doi": "10.1126/scitranslmed.adg1777",
+    "text_hash": "16ea44207eb5151cea09b5f660fc44d6a37f0a08a597440aa48798ae30981b87",
+    "span": [
+      1557,
+      1613
+    ]
+  },
+  "40816266": {
+    "population": "human tissue datasets and experimental models",
+    "method": "mechanism",
+    "outcome": "Mesenchymal gene expression",
+    "finding": "A shift toward mesenchymal expression correlated with disease progression and mortality. Experimental partial reprogramming reduced this signature.",
+    "limit": "The human survival analysis was observational. Changing the signature has not been shown here to improve patient survival.",
+    "result": "signal",
+    "doi": "10.1016/j.cell.2025.07.031",
+    "text_hash": "f5756911c97795a2f570b14a7d987a68759d7626ac10a0ca242aa44691ed3995",
+    "span": [
+      404,
+      452
+    ]
+  },
+  "41667860": {
+    "population": "mouse skin and epidermis",
+    "method": "factor",
+    "outcome": "PRC2 targets and histone marks",
+    "finding": "Age-related methylation changes and changes after partial reprogramming converged at PRC2 targets. Aged epidermis lost H3K27me3 across many regions.",
+    "limit": "Overlap was partial. It does not establish that changing this histone mark alone caused recovery.",
+    "result": "signal",
+    "doi": "10.1038/s44320-026-00195-9",
+    "text_hash": "d7dfde720e3bed379779c6a2eb6b3f957e0f55bba3aaae13e64ae6397f7f499f",
+    "span": [
+      723,
+      767
+    ]
+  },
+  "41672073": {
+    "population": "aged mice and mouse models of Alzheimer’s disease",
+    "method": "factor",
+    "outcome": "Learning and memory",
+    "finding": "The authors reported improved learning and memory and changes in neuronal activity in mouse models after partial reprogramming.",
+    "limit": "Mouse behavior cannot establish effectiveness in people with dementia. This study did not evaluate a small-molecule therapy.",
+    "result": "signal",
+    "doi": "10.1016/j.neuron.2025.11.028",
+    "text_hash": "94eb2e0287e470827a788edce3dcafb48a199a2b57e132113cd29051e9a37737",
+    "span": [
+      853,
+      893
+    ]
+  },
+  "42360485": {
+    "population": "senescent endothelial cells and aged mice",
+    "method": "chemical",
+    "outcome": "Cell migration and blood flow",
+    "finding": "The authors reported improved endothelial cell function in culture and higher blood flow after limb ischemia in aged mice.",
+    "limit": "This injury model does not establish systemic rejuvenation. One p-value in the indexed abstract appears malformed and was excluded.",
+    "result": "signal",
+    "doi": "10.1007/s00395-026-01192-7",
+    "text_hash": "bff0711610a90e0b54fba1912ebd75512d98fb0bac926e7c6275bd1f5ccb131e",
+    "span": [
+      1413,
+      1461
+    ]
+  },
+  "42647204": {
+    "population": "189 samples across five mammalian datasets",
+    "method": "reanalysis",
+    "outcome": "Cross-dataset methylation agreement",
+    "finding": "Of 929,009 sites analyzed, the authors reported 14 reproducibly altered CpGs. Two appeared consistently across all five datasets.",
+    "limit": "Samples are not independent replications. Shared methylation changes cannot establish functional benefit.",
+    "result": "mixed",
+    "doi": "10.3390/epigenomes10030055",
+    "text_hash": "3f96788174adf145e5a7604c2a4dd084f27ec4c09e09c30802681fa8781a9c32",
+    "span": [
+      870,
+      919
+    ]
+  },
+  "42954813": {
+    "population": "aged mice · secondary RNA analysis",
+    "method": "reanalysis",
+    "outcome": "Organ-specific molecular risk signals",
+    "finding": "Liver and kidney showed shifts in inflammatory and metabolic programs. Spleen profiles raised concerns about proliferative stress. One kidney pathway analysis returned no enriched events.",
+    "limit": "Transcript-based risk signals cannot establish observed organ injury. Reused data may overlap other mouse reports.",
+    "result": "mixed",
+    "doi": "10.18632/aging.206431",
+    "text_hash": "8ddb043a3a0de2481a094b6b21e751377fa146494e05f6382e23175bfff2314d",
+    "span": [
+      1055,
+      1115
+    ]
+  }
+}

@@ -178,3 +178,15 @@
 .evidenceScore .wsource {
   margin-top: 14px;
 }
+.studies .wsource {
+  padding: 13px 0;
+}
+.studies input {
+  width: 100%;
+}
+.studies blockquote {
+  border-left: 3px solid var(--mint);
+  margin: 15px 0;
+  padding-left: 16px;
+  color: #b5cbd6;
+}

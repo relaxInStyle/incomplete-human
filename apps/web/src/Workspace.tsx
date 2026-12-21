@@ -3,6 +3,7 @@ import { Atom, BookOpen, GitBranch, Save } from "lucide-react";
 import papers from "./papers.json";
 import "./workspace.css";
 import { ResearchAssistant } from "./ResearchAssistant";
+import { Studies } from "./Studies";
 import {
   EvidencePanel,
   validRef,
@@ -576,6 +577,7 @@ export function Workspace() {
                   />
                   <button onClick={() => attach(pmid.trim())}>Attach ID</button>
                 </div>
+                <Studies refs={draft.refs} attach={attach} />
                 <EvidencePanel
                   refs={draft.refs}
                   claim={draft.answers[0]}

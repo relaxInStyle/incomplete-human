@@ -38,8 +38,10 @@ test("registry and grouped assessments survive Markdown and invalidate on edit",
   await page.getByLabel("Project title").fill("Evidence");
   await page.getByLabel("Question", { exact: true }).fill("Claim A");
   if (process.env.IHP_CLOCK_CHECK) {
-    await expect(page.locator(".registry summary")).toContainText("60 DOI");
-    await page.locator(".registry summary").click();
+    await expect(page.locator(".registry:not(.studies) summary")).toContainText(
+      "60 DOI",
+    );
+    await page.locator(".registry:not(.studies) summary").click();
     await page.getByLabel("Search publications").fill("10.18632/aging.101414");
     await page.getByText("Attach DOI 10.18632/aging.101414").click();
   }

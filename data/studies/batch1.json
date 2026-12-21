@@ -1,0 +1,142 @@
+{
+  "27984723": {
+    "population": "mice",
+    "method": "factor",
+    "outcome": "Survival and recovery",
+    "finding": "Longer survival was reported in a premature-aging mouse model. In older wild-type mice the reported outcomes concerned recovery after injury or metabolic disease.",
+    "limit": "The abstract does not report lifespan extension in the wild-type cohort. Europe PMC includes a conflicting commentary tag.",
+    "result": "signal",
+    "doi": "10.1016/j.cell.2016.11.052",
+    "text_hash": "06529169bcbfc675c13565641bb06a331f505cee89157d1cf0e5e0749d8d86e6",
+    "span": [
+      458,
+      488
+    ]
+  },
+  "32210226": {
+    "population": "human cells",
+    "method": "factor",
+    "outcome": "Inflammation and regenerative response",
+    "finding": "The authors observed lower inflammatory markers in cartilage cells and a stronger regenerative response in muscle stem cells.",
+    "limit": "Cell-specific outcomes cannot be pooled into a whole-person treatment effect.",
+    "result": "signal",
+    "doi": "10.1038/s41467-020-15174-3",
+    "text_hash": "374f713e70cdb0472678d832cdd2919f4648079b08c88f4c82553f7104f742c3",
+    "span": [
+      891,
+      944
+    ]
+  },
+  "33268865": {
+    "population": "mouse retina",
+    "method": "factor",
+    "outcome": "Visual function and axon regeneration",
+    "finding": "Retinal reprogramming improved visual outcomes in mouse models. The authors found that the reported effects depended on TET1 and TET2.",
+    "limit": "This is a mouse eye study of transcription factors, with no evidence here of oral drug efficacy.",
+    "result": "signal",
+    "doi": "10.1038/s41586-020-2975-4",
+    "text_hash": "b95844814b28d3740ac82bbb4f0fddd1c63a4ce6fccc398d40488e8519904067",
+    "span": [
+      882,
+      905
+    ]
+  },
+  "35390271": {
+    "population": "human dermal fibroblasts",
+    "method": "factor",
+    "outcome": "Cell identity, collagen and migration",
+    "finding": "Fibroblast identity temporarily weakened and returned. Clock changes accompanied altered collagen output and only partial recovery of migration speed.",
+    "limit": "A change in estimated cellular age cannot be interpreted as years of life regained by a donor.",
+    "result": "mixed",
+    "doi": "10.7554/elife.71624",
+    "text_hash": "234e33b124b61ed6e58abc15d870ac30bedb7277aba8f37957b22ce4eb38d16e",
+    "span": [
+      719,
+      780
+    ]
+  },
+  "35690067": {
+    "population": "mouse cells",
+    "method": "factor",
+    "outcome": "Single-cell identity programs",
+    "finding": "Several mouse cell types showed younger-looking expression patterns alongside temporary suppression of identity-related programs.",
+    "limit": "A molecular shift and preserved cell identity are separate endpoints.",
+    "result": "mixed",
+    "doi": "10.1016/j.cels.2022.05.002",
+    "text_hash": "d4af76106ba6b7b0dfe833be162843c2f5fb86486b45f39db75bf0703fccf1ce",
+    "span": [
+      550,
+      598
+    ]
+  },
+  "36638792": {
+    "population": "mouse model",
+    "method": "mechanism",
+    "outcome": "Epigenetic disruption and aging indicators",
+    "finding": "An experimental epigenetic disruption model showed changes in cellular identity and methylation age. The authors interpreted some changes as reversible.",
+    "limit": "An induced model cannot settle how natural human aging arises. Check the linked correction before reuse.",
+    "result": "signal",
+    "doi": "10.1016/j.cell.2022.12.027",
+    "text_hash": "488fa121110632f3c0d80e50b5f0786803bd0156e40a5507cec612233dc94d19",
+    "span": [
+      569,
+      609
+    ]
+  },
+  "37437248": {
+    "population": "human cells",
+    "method": "chemical",
+    "outcome": "Transcriptomic clock",
+    "finding": "Several chemical treatments shifted expression-based age estimates downward in cultured human cells. The authors reported retained cell identity.",
+    "limit": "A short-term expression signature cannot establish lasting tissue function or benefit in people.",
+    "result": "signal",
+    "doi": "10.18632/aging.204896",
+    "text_hash": "b6e170864c6cd2530587752348ec3e3b19215d1fe5cffc7f969947853603ae35",
+    "span": [
+      868,
+      894
+    ]
+  },
+  "38517750": {
+    "population": "mouse cells",
+    "method": "chemical",
+    "outcome": "Multi-omics and respiration",
+    "finding": "Mouse fibroblasts showed lower clock estimates and changes in mitochondrial respiration alongside broad molecular changes.",
+    "limit": "An isolated fibroblast response does not demonstrate an effect in a living mouse.",
+    "result": "signal",
+    "doi": "10.7554/elife.90579",
+    "text_hash": "25a33a4d4e8e31e167f9ac1477e4d8115c646d1d88774b41646e8d45f288633a",
+    "span": [
+      1307,
+      1375
+    ]
+  },
+  "40588563": {
+    "population": "human cells and nematodes",
+    "method": "chemical",
+    "outcome": "Cellular markers and organism survival",
+    "finding": "The authors reported changes in damage-associated markers in human cells. The lifespan finding was in nematodes.",
+    "limit": "The survival result belongs to worms. Human participants were not followed.",
+    "result": "signal",
+    "doi": "10.1038/s44321-025-00265-9",
+    "text_hash": "03e3bcd2297525804c08d9ab46e2d3c134e2e4df1e10acca2ecb739553d5e8fc",
+    "span": [
+      1031,
+      1074
+    ]
+  },
+  "41589348": {
+    "population": "mouse cells and male mice",
+    "method": "chemical",
+    "outcome": "Organ transcriptomic age and toxicity",
+    "finding": "Liver and kidney age estimates did not improve at the lower exposure. A different exposure caused severe weight loss, and the authors observed organ lipid accumulation.",
+    "limit": "These results concern the tested mouse treatment. Neither harm nor efficacy can be assigned to an undisclosed SL-100 formulation.",
+    "result": "null and harm",
+    "doi": "10.1111/acel.70390",
+    "text_hash": "960cfad42c1df74b6ff1b980c4ab36eba27b49619fea06d4cbc7d929be0635ee",
+    "span": [
+      993,
+      1055
+    ]
+  }
+}

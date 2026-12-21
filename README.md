@@ -4,6 +4,8 @@
 
 What do we know about the human body? Where does the evidence stop? Help us build a public map of both.
 
+Explore the [two-batch reprogramming literature review](docs/STUDIES.md) and its source checks, limitations and CSL-JSON export.
+
 Read the [project vision](VISION.md) or try the [local research workspace](docs/WORKSPACE.md) to save projects under a local account, search clock citations, compare evidence and ask a model about selected records.
 
 Our goal is an interactive human explorer where a learner can travel from skin to a single cell and a researcher can follow the same path to a measurement, inspect conflicting results and reproduce a comparison. Eventually, validated models could let us compare experimental scenarios side by side.

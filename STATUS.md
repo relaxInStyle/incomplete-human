@@ -4,6 +4,8 @@ Phase 1 local preview in review. See [setup](docs/LOCAL.md) and [design](docs/ar
 
 ## Priorities
 
+- **P2-L** [Study digests](docs/STUDIES.md) — Two ten-paper batches on chemical and partial reprogramming. Abstract-level drafts require independent review.
+
 - **P2-R** [Research platform](docs/WORKSPACE.md) — Local PostgreSQL accounts, catalog lookup, DOI registry and project evidence assessments. Scientific review pending.
 - **P2-A** [Research assistant](docs/WORKSPACE.md#ask-a-model) — Optional Ollama or reusable in-memory Anthropic and OpenRouter keys. Cloud routing tested with mock responses only.
 - **P2-W** [Local research workspace](docs/WORKSPACE.md) — Guest drafts, history, branches and source links.
