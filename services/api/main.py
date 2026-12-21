@@ -11,6 +11,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .assistant import router as assistant_router
 from .clocks import Catalog
 from .db import engine
 from .ingest import Entity, Question
@@ -21,6 +22,7 @@ app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
 api = APIRouter(prefix="/api/v1")
+api.include_router(assistant_router)
 
 
 class Entry(Entity):

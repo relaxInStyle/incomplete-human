@@ -40,7 +40,7 @@ test("local research revisions, branch and Markdown round trip", async ({
   await page.getByLabel("Import Markdown").setInputFiles(file);
   await expect(title).toHaveValue("Copy of Dermis");
   await expect(page.getByText(/PMID 22955617/)).toBeVisible();
-  await expect(page.locator("textarea")).toHaveValue(
+  await expect(page.getByLabel("Question", { exact: true })).toHaveValue(
     "Which markers agree?\n\n## Additional context",
   );
   await page.setViewportSize({ width: 375, height: 780 });
@@ -77,7 +77,9 @@ test("unstructured Markdown stays inert and can be deleted", async ({
     mimeType: "text/markdown",
     buffer: Buffer.from("# Notes\n<img src=x onerror=alert(1)>"),
   });
-  await expect(page.locator("textarea")).toHaveValue(/onerror/);
+  await expect(page.getByLabel("Notes", { exact: true })).toHaveValue(
+    /onerror/,
+  );
   await expect(page.locator("img")).toHaveCount(0);
   await page.getByText("Save project").click();
   page.once("dialog", (d) => d.accept());

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Atom, BookOpen, GitBranch, Save } from "lucide-react";
 import papers from "./papers.json";
 import "./workspace.css";
+import { ResearchAssistant } from "./ResearchAssistant";
 
 const prompts = [
   ["Question", "What would you like to understand?"],
@@ -144,6 +145,7 @@ export function Workspace() {
     [pmid, setPmid] = useState("");
   const current = projects.find((p) => p.id === id);
   const [origin, setOrigin] = useState(0);
+  const [session, refresh] = useState(0);
   useEffect(() => {
     transact()
       .then(list)
@@ -169,6 +171,7 @@ export function Workspace() {
     return !dirty || confirm("Discard unsaved changes?");
   }
   function show(d: Draft, key = "", changed = false) {
+    refresh((n) => n + 1);
     setOrigin(0);
     edit({ title: d.title, answers: d.answers, refs: d.refs });
     select(key);
@@ -367,8 +370,7 @@ export function Workspace() {
                   ))}
                 </div>
                 <small>
-                  Guided question {step + 1} of {prompts.length} · No AI
-                  processing
+                  Guided question {step + 1} of {prompts.length} · Manual entry
                 </small>
                 <h2>{question}</h2>
                 <textarea
@@ -407,6 +409,18 @@ export function Workspace() {
                   </a>
                 </div>
               </section>
+              <ResearchAssistant
+                key={session}
+                field={draft.answers[step]}
+                append={(note) => {
+                  change({
+                    answers: draft.answers.map((a, i) =>
+                      i === 6 ? [a, note].filter(Boolean).join("\n\n") : a,
+                    ),
+                  });
+                  go(6);
+                }}
+              />
               <section className="hbox">
                 <small>Comparison plan · No simulated results</small>
                 <h2>{draft.answers[0] || "Your research question"}</h2>

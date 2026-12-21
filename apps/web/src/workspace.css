@@ -135,3 +135,22 @@
     font-size: 12px;
   }
 }
+.assistant summary {
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--mint);
+}
+.assistant select {
+  padding: 9px;
+  background: #193441;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.assistant .wreply {
+  padding: 14px;
+  background: #091822;
+  border-radius: 9px;
+}
+.assistant [role="alert"] {
+  color: #ffc384;
+}
