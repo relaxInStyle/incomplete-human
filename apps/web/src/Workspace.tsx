@@ -3,6 +3,14 @@ import { Atom, BookOpen, GitBranch, Save } from "lucide-react";
 import papers from "./papers.json";
 import "./workspace.css";
 import { ResearchAssistant } from "./ResearchAssistant";
+import {
+  EvidencePanel,
+  validRef,
+  link,
+  directions,
+  type Assessment,
+} from "./EvidencePanel";
+import { Account, workspaceCall, type Identity } from "./Account";
 
 const prompts = [
   ["Question", "What would you like to understand?"],
@@ -16,7 +24,12 @@ const prompts = [
   ["Limitations", "What could explain the difference besides your hypothesis?"],
   ["Notes", "Add source details, original Markdown or follow-up notes."],
 ];
-type Draft = { title: string; answers: string[]; refs: string[] };
+type Draft = {
+  title: string;
+  answers: string[];
+  refs: string[];
+  assessments?: Assessment[];
+};
 type Version = Draft & { at: string; action: string };
 type Project = { id: string; versions: Version[] };
 const blank = (): Draft => ({
@@ -39,9 +52,10 @@ function markdown(d: Draft) {
           .join("\n"),
     ),
     "## Sources\n\n" +
-      d.refs
-        .map((id) => "https://pubmed.ncbi.nlm.nih.gov/" + id + "/")
-        .join("\n"),
+      d.refs.map(link).join("\n") +
+      (d.assessments?.length
+        ? "\n\n## Assessments\n\n" + JSON.stringify(d.assessments)
+        : ""),
   ].join("\n\n");
 }
 function parse(raw: string) {
@@ -56,6 +70,9 @@ function parse(raw: string) {
       ?.slice(2)
       .trim() || "Imported project";
   const sections = lines.join("\n").split(/^## /m);
+  const ratings = sections.at(-1)?.startsWith("Assessments\n")
+    ? sections.pop()
+    : null;
   const known = sections
     .slice(1)
     .every((s, i) => s.split("\n")[0] === (prompts[i]?.[0] ?? "Sources"));
@@ -70,7 +87,8 @@ function parse(raw: string) {
       .every(
         (l) =>
           !l.trim() ||
-          /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d{1,9}\/$/.test(l),
+          /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/[1-9]\d{0,8}\/$/.test(l) ||
+          (l.startsWith("https://doi.org/10.") && validRef(l.slice(16))),
       )
   ) {
     d.answers = prompts.map((_, i) =>
@@ -82,8 +100,55 @@ function parse(raw: string) {
         .join("\n"),
     );
     d.refs = Array.from(
-      new Set([...sections.at(-1)!.matchAll(/gov\/(\d+)\//g)].map((m) => m[1])),
+      new Set(
+        sections
+          .at(-1)!
+          .split("\n")
+          .slice(1)
+          .filter((l) => l.trim())
+          .map((l) =>
+            l.startsWith("https://doi.org/") ? l.slice(16) : l.split("/")[3],
+          ),
+      ),
     );
+    if (ratings) {
+      try {
+        const values = JSON.parse(ratings.slice(12));
+        if (
+          !Array.isArray(values) ||
+          !values.every(
+            (a) =>
+              a &&
+              d.refs.includes(a.source) &&
+              directions.includes(a.direction) &&
+              [a.group, a.claim, a.reason].every(
+                (v) => typeof v === "string",
+              ) &&
+              (a.prerequisite === undefined ||
+                typeof a.prerequisite === "string") &&
+              Object.keys(a).every((k) =>
+                [
+                  "source",
+                  "group",
+                  "claim",
+                  "reason",
+                  "direction",
+                  "prerequisite",
+                ].includes(k),
+              ),
+          ) ||
+          new Set(values.map((a) => a.source)).size !== values.length
+        )
+          throw Error();
+        d.assessments = values;
+      } catch {
+        return {
+          ...blank(),
+          title: d.title,
+          answers: prompts.map((_, i) => (i === 6 ? raw : "")),
+        };
+      }
+    }
   } else d.answers[6] = raw;
   return d;
 }
@@ -146,6 +211,28 @@ export function Workspace() {
   const current = projects.find((p) => p.id === id);
   const [origin, setOrigin] = useState(0);
   const [session, refresh] = useState(0);
+  const [user, setUser] = useState<Identity>();
+  async function switchUser(next?: Identity) {
+    if (!allowed()) {
+      if (next) await workspaceCall("logout", next.token);
+      return;
+    }
+    lock(true);
+    try {
+      if (user)
+        await workspaceCall("logout", user.token).catch(() => undefined);
+      setUser(undefined);
+      list([]);
+      show(blank());
+      const rows = next
+        ? await workspaceCall("projects", next.token)
+        : await transact();
+      setUser(next);
+      list(rows);
+    } finally {
+      lock(false);
+    }
+  }
   useEffect(() => {
     transact()
       .then(list)
@@ -173,7 +260,12 @@ export function Workspace() {
   function show(d: Draft, key = "", changed = false) {
     refresh((n) => n + 1);
     setOrigin(0);
-    edit({ title: d.title, answers: d.answers, refs: d.refs });
+    edit({
+      title: d.title,
+      answers: d.answers,
+      refs: d.refs,
+      assessments: d.assessments ?? [],
+    });
     select(key);
     go(0);
     mark(changed);
@@ -202,17 +294,25 @@ export function Workspace() {
     };
     lock(true);
     try {
-      const rows = await transact({
-        project: { id: key, versions: [...previous, version] },
-        expected: previous.length,
-        remove,
-      });
+      const rows = user
+        ? await workspaceCall("projects", user.token, {
+            id: key,
+            expected: previous.length,
+            remove,
+            draft: remove ? null : version,
+          })
+        : await transact({
+            project: { id: key, versions: [...previous, version] },
+            expected: previous.length,
+            remove,
+          });
       list(rows);
       show(remove ? blank() : version, remove ? "" : key);
       say(
         remove
-          ? "Project and its local history deleted."
-          : "Saved locally · v" + (previous.length + 1),
+          ? "Project and its history deleted."
+          : (user ? "Saved to PostgreSQL · v" : "Saved locally · v") +
+              (previous.length + 1),
       );
     } catch {
       say(
@@ -223,11 +323,11 @@ export function Workspace() {
     }
   }
   function attach(value: string) {
-    if (!/^[1-9]\d{0,8}$/.test(value)) {
-      say("Enter a numeric PubMed ID.");
+    if (!validRef(value)) {
+      say("Enter a numeric PubMed ID or bare DOI.");
       return;
     }
-    change({ refs: Array.from(new Set([...draft.refs, value])) });
+    change({ refs: Array.from(new Set([...draft.refs, value.toLowerCase()])) });
     setPmid("");
   }
   const [name, question] = prompts[step];
@@ -250,10 +350,12 @@ export function Workspace() {
             {status || (dirty ? "Unsaved changes" : "")}
           </span>
         </div>
+        <Account user={user} switchUser={switchUser} disabled={busy} />
         <p className="hintro">
-          Saved in this browser profile on this device. Anyone using this
-          profile can read it. Export a copy before clearing storage. Leave out
-          personal and patient data.
+          {user
+            ? "Projects are stored in local PostgreSQL. Sign in again after refreshing or leaving the workspace."
+            : "Guest drafts are visible to anyone using this browser profile. Export before clearing storage."}{" "}
+          Leave out personal and patient data.
         </p>
         <fieldset disabled={busy}>
           <div className="wgrid">
@@ -410,7 +512,8 @@ export function Workspace() {
                 </div>
               </section>
               <ResearchAssistant
-                key={session}
+                key={user?.token ?? "guest"}
+                session={session}
                 field={draft.answers[step]}
                 append={(note) => {
                   change({
@@ -447,16 +550,17 @@ export function Workspace() {
                 </p>
                 {draft.refs.map((r) => (
                   <div key={r} className="hrow">
-                    <a
-                      href={"https://pubmed.ncbi.nlm.nih.gov/" + r + "/"}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      PMID {r} ↗
+                    <a href={link(r)} target="_blank" rel="noreferrer">
+                      {r.startsWith("10.") ? "DOI" : "PMID"} {r} ↗
                     </a>
                     <button
                       onClick={() =>
-                        change({ refs: draft.refs.filter((v) => v !== r) })
+                        change({
+                          refs: draft.refs.filter((v) => v !== r),
+                          assessments: draft.assessments?.filter(
+                            (a) => a.source !== r,
+                          ),
+                        })
                       }
                     >
                       Remove {r}
@@ -466,12 +570,19 @@ export function Workspace() {
                 <div className="htabs">
                   <input
                     aria-label="PubMed ID"
-                    placeholder="PubMed ID"
+                    placeholder="PubMed ID or DOI"
                     value={pmid}
                     onChange={(e) => setPmid(e.target.value)}
                   />
                   <button onClick={() => attach(pmid.trim())}>Attach ID</button>
                 </div>
+                <EvidencePanel
+                  refs={draft.refs}
+                  claim={draft.answers[0]}
+                  items={draft.assessments ?? []}
+                  update={(assessments) => change({ assessments })}
+                  attach={attach}
+                />
                 {papers.map((p) => (
                   <div key={p.id} className="wsource">
                     <a

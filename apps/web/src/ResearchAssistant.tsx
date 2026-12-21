@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ToolSearch } from "./ToolSearch";
 const defaults = {
   ollama: "qwen2.5:3b",
   anthropic: "",
@@ -6,9 +7,11 @@ const defaults = {
 };
 type Provider = keyof typeof defaults;
 export function ResearchAssistant({
+  session,
   field,
   append,
 }: {
+  session: number;
   field: string;
   append: (note: string) => void;
 }) {
@@ -20,6 +23,19 @@ export function ResearchAssistant({
     [error, report] = useState(""),
     [busy, setBusy] = useState(false);
   const controller = useRef<AbortController | null>(null);
+  const [retain, remember] = useState(false);
+  useEffect(() => {
+    controller.current?.abort();
+    setBusy(false);
+    setReply("");
+    report("");
+    edit("");
+  }, [session]);
+  useEffect(() => {
+    const clear = () => setKey("");
+    window.addEventListener("pagehide", clear);
+    return () => window.removeEventListener("pagehide", clear);
+  }, []);
   useEffect(() => () => controller.current?.abort(), []);
   const cloud = provider !== "ollama";
   function reset() {
@@ -27,6 +43,7 @@ export function ResearchAssistant({
     controller.current = null;
     setBusy(false);
     setKey("");
+    remember(false);
     setReply("");
     report("");
     edit("");
@@ -56,7 +73,7 @@ export function ResearchAssistant({
     setBusy(true);
     report("");
     setReply("");
-    setKey("");
+    if (!retain) setKey("");
     try {
       const r = await fetch("/api/v1/assistant", {
         method: "POST",
@@ -112,6 +129,10 @@ export function ResearchAssistant({
         Review answers before saving.
       </p>
       <fieldset disabled={busy}>
+        <ToolSearch
+          key={session}
+          include={(s) => edit((p) => (p ? p + "\n" + s : s))}
+        />
         <div className="htabs">
           <label>
             Provider{" "}
@@ -155,20 +176,42 @@ export function ResearchAssistant({
         {cloud && (
           <>
             <p>
-              Your key passes through the local IHP server to {provider} for one
-              request. IHP clears the field on send and never saves the key.
-              Skip browser password saving. Cloud messages may incur fees or be
-              retained. Keep sensitive information out.
+              Your key passes through the local IHP server to {provider}. You
+              can reuse it in memory until you close the assistant, switch
+              providers or accounts, or leave this page. Skip browser password
+              saving. Cloud messages may incur fees or be retained. Keep
+              sensitive information out.
             </p>
             <input
               type="password"
               aria-label="Provider API key"
               autoComplete="off"
               spellCheck={false}
-              placeholder="One-request API key"
+              placeholder="Provider API key"
               value={key}
               onChange={(e) => setKey(e.target.value)}
             />
+            <div className="htabs">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={retain}
+                  onChange={(e) => {
+                    remember(e.target.checked);
+                    if (!e.target.checked) setKey("");
+                  }}
+                />{" "}
+                Reuse key in this tab
+              </label>
+              <button
+                onClick={() => {
+                  setKey("");
+                  remember(false);
+                }}
+              >
+                Forget key
+              </button>
+            </div>
           </>
         )}
         <div className="htabs">
