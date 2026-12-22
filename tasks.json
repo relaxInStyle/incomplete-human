@@ -1,5 +1,14 @@
 [
   {
+    "id": "P2-MCP",
+    "title": "Give Self and other MCP clients read-only access to public IHP research",
+    "acceptance": "Exercise MCP discovery, source provenance, bounded queries, correction links and local Self integration without private database access",
+    "role": "developer",
+    "estimate": "1–2 days",
+    "status": "in review",
+    "depends_on": ["P2-L"]
+  },
+  {
     "id": "P2-L",
     "title": "Version two reprogramming literature batches and test extraction",
     "acceptance": "Check sources, clinical scope, corrections, duplicate imports, passage rights and CSL export",
