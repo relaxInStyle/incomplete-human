@@ -1,0 +1,10 @@
+[
+  {
+    "id": "IHP-Q001",
+    "status": "proposed",
+    "question": "Which gene expression differences are associated with donor age in human dermal fibroblasts, and which recur in an independent dataset?",
+    "scope": "Human skin with site, sampling, age and donor-level replication documented. Separate cultured and freshly sampled cells.",
+    "resolution": "Prespecify eligibility, confounders, analysis and agreement criteria. Seek an independent compatible dataset. Report null and conflicting findings.",
+    "source": "QUESTIONS.md#ihp-q001--human-skin-fibroblasts-and-age"
+  }
+]

@@ -4,6 +4,8 @@
 
 What do we know about the human body? Where does the evidence stop? Help us build a public map of both.
 
+[Connect an MCP client](mcp-server/README.md) to search the public study summaries, inspect corrections and explore open questions from a local checkout.
+
 Explore the [two-batch reprogramming literature review](docs/STUDIES.md) and its source checks, limitations and CSL-JSON export.
 
 Read the [project vision](VISION.md) or try the [local research workspace](docs/WORKSPACE.md) to save projects under a local account, search clock citations, compare evidence and ask a model about selected records.
