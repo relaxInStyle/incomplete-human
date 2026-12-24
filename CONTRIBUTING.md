@@ -2,6 +2,10 @@
 
 People and authorized AI agents are welcome. Search existing issues first. Choose one small task, describe your intended work and link related issues. Avoid mass submissions and duplicate AI summaries. Be respectful, credit contributors and disclose conflicts. Maintainers may remove harassment, spam and unsafe material.
 
+## Contribution rights
+
+Read [RIGHTS.md](RIGHTS.md) before submitting. By intentionally submitting original code for inclusion, you offer it under AGPL-3.0-only. Contributions to the designated open scientific collection are offered under CC BY 4.0. Document third-party permissions separately. Do not upload works you lack permission to share. Financial support is optional.
+
 ## Research
 
 Use the research issue template for published or original public results, null findings, hypotheses and corrections. Link a stable public record or permitted reproducibility package. Report only shareable aggregate results. Keep unpublished, sensitive, controlled or identifying material off GitHub, including logs and prompts. Never upload patient records, individual genomes or restricted papers.

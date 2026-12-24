@@ -1,0 +1,937 @@
+{
+  "rs-clock": {
+    "schema": "ihp.claim.v1",
+    "id": "rs-clock",
+    "pmid": "38322248",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/38322248/",
+    "doi": "10.3389/fragi.2023.1323194",
+    "origin": "Author report",
+    "locator": "Figure 4D",
+    "population": "Cultured Ercc1 mouse fibroblasts",
+    "comparison": "RepSox vs control",
+    "outcome": "DNA methylation clock",
+    "day": null,
+    "statement": "The clock estimated a younger age in RepSox-exposed mouse fibroblasts.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "A clock estimates age from chemical marks on DNA. The paper does not establish that these cells made more collagen or that an animal became younger.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "rs-sox2",
+        "reason": "Shared compound, different biological question"
+      },
+      {
+        "id": "mouse-a1",
+        "reason": "Same study, separate measurements. Sample matching unknown"
+      },
+      {
+        "id": "mouse-a2",
+        "reason": "Same study, separate measurements. Sample matching unknown"
+      }
+    ]
+  },
+  "human-markers": {
+    "schema": "ihp.claim.v1",
+    "id": "human-markers",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "Author report",
+    "locator": "Figure 3A",
+    "population": "Human fibroblasts in culture",
+    "comparison": "2c (RepSox + tranylcypromine)",
+    "outcome": "γH2AX",
+    "day": 6,
+    "statement": "Levels of γH2AX, a marker associated with DNA damage, fell in cultured human fibroblasts.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This combination cannot isolate the effect of RepSox. Human lifespan was not measured.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "h3k9me3",
+        "reason": "Different cellular measurements in the same study"
+      },
+      {
+        "id": "h3k27me3",
+        "reason": "Different cellular measurements in the same study"
+      },
+      {
+        "id": "worm-survival",
+        "reason": "Same paper, different species and outcomes"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a2-d6",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a2-d14",
+        "reason": "Same paper, different readout"
+      }
+    ]
+  },
+  "worm-survival": {
+    "schema": "ihp.claim.v1",
+    "id": "worm-survival",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "Author report",
+    "locator": "Table 1 · Figure 5A–B",
+    "population": "C. elegans worms",
+    "comparison": "2c (RepSox + tranylcypromine)",
+    "outcome": "Lifespan",
+    "day": null,
+    "statement": "Median worm lifespan rose from 19 to 27 days with 2c.",
+    "measurement": {
+      "groups": [
+        "vehicle",
+        "2c"
+      ],
+      "medians": [
+        19,
+        27
+      ],
+      "unit": "days"
+    },
+    "dataset": null,
+    "limit": "The survival finding applies to worms. It cannot establish a human lifespan effect.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "human-markers",
+        "reason": "Same paper, different species and outcomes"
+      }
+    ]
+  },
+  "h3k9me3": {
+    "schema": "ihp.claim.v1",
+    "id": "h3k9me3",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "Author report",
+    "locator": "Figure 3B",
+    "population": "Human fibroblasts in culture",
+    "comparison": "2c (RepSox + tranylcypromine)",
+    "outcome": "H3K9me3",
+    "day": 6,
+    "statement": "Levels of H3K9me3, a chemical mark on histone H3, increased with 2c.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This measurement does not locate the mark at COL1A1 or establish a cause of the RNA change.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "human-markers",
+        "reason": "Different cellular measurements in the same study"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Same time point. A local effect at COL1A1 remains open"
+      }
+    ]
+  },
+  "h3k27me3": {
+    "schema": "ihp.claim.v1",
+    "id": "h3k27me3",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "Author report",
+    "locator": "Figure 3C",
+    "population": "Human fibroblasts in culture",
+    "comparison": "2c (RepSox + tranylcypromine)",
+    "outcome": "H3K27me3",
+    "day": 6,
+    "statement": "Levels of H3K27me3, a chemical mark on histone H3, increased with 2c.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This measurement does not locate the mark at COL1A1 or establish a cause of the RNA change.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "human-markers",
+        "reason": "Different cellular measurements in the same study"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Same time point. A local effect at COL1A1 remains open"
+      }
+    ]
+  },
+  "rs-sox2": {
+    "schema": "ihp.claim.v1",
+    "id": "rs-sox2",
+    "pmid": "19818703",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/19818703/",
+    "doi": "10.1016/j.stem.2009.09.012",
+    "origin": "Author report",
+    "locator": "Abstract",
+    "population": "Mouse cells in culture",
+    "comparison": "RepSox",
+    "outcome": "Sox2",
+    "day": null,
+    "statement": "RepSox replaced externally supplied Sox2 in this reprogramming system.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This study concerns a change in cell identity. It does not measure aging or collagen production.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "rs-nanog",
+        "reason": "Two observations from one reprogramming study"
+      },
+      {
+        "id": "rs-clock",
+        "reason": "Shared compound, different biological question"
+      }
+    ]
+  },
+  "rs-nanog": {
+    "schema": "ihp.claim.v1",
+    "id": "rs-nanog",
+    "pmid": "19818703",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/19818703/",
+    "doi": "10.1016/j.stem.2009.09.012",
+    "origin": "Author report",
+    "locator": "Abstract",
+    "population": "Mouse cells in culture",
+    "comparison": "RepSox",
+    "outcome": "Nanog",
+    "day": null,
+    "statement": "RepSox induced Nanog expression in a mouse cell reprogramming model.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This study concerns a change in cell identity. It does not measure aging or collagen production.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "rs-sox2",
+        "reason": "Two observations from one reprogramming study"
+      }
+    ]
+  },
+  "mouse-a1": {
+    "schema": "ihp.claim.v1",
+    "id": "mouse-a1",
+    "pmid": "38322248",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/38322248/",
+    "doi": "10.3389/fragi.2023.1323194",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE231853_counts_TGFB.tsv.gz",
+    "population": "Mouse tail-tip fibroblasts in culture · Ercc1 mutant",
+    "comparison": "RepSox vs control",
+    "outcome": "Col1a1 RNA",
+    "day": null,
+    "statement": "Mean Col1a1 RNA was 47.23% lower in the RepSox group.",
+    "measurement": {
+      "value": -47.23,
+      "unit": "% change in mean CPM",
+      "groups": [
+        "TGFB_7–9 control",
+        "TGFB_10–12 RepSox"
+      ],
+      "means": [
+        38221.71,
+        20169.39
+      ],
+      "libraries_per_group": 3,
+      "gene_id": "ENSMUSG00000001506",
+      "method": "Counts per million summed gene counts per library. Compare arithmetic group means.",
+      "sha256": "58be4e85f3bfd373bceedcdbe1c6bbffba40ee42cd6384fc4323791fa0a15e8a"
+    },
+    "dataset": "GSE231853",
+    "limit": "Independent animal count and matching to clock samples are unknown. Relative RNA cannot tell us how much collagen protein was produced.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "rs-clock",
+        "reason": "Same study, separate measurements. Sample matching unknown"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "mouse-a2",
+        "reason": "Two genes for type I collagen in the same samples"
+      }
+    ]
+  },
+  "human-a1-d6": {
+    "schema": "ihp.claim.v1",
+    "id": "human-a1-d6",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE297984_logCPM_2c_7c.csv.gz",
+    "population": "Human dermal fibroblasts in culture · age labels 56, 56 and 83",
+    "comparison": "2c (RepSox + tranylcypromine) vs DMSO",
+    "outcome": "COL1A1 RNA",
+    "day": 6,
+    "statement": "On day 6, mean COL1A1 RNA was 0.317 logCPM lower with 2c than with vehicle.",
+    "measurement": {
+      "value": -0.317,
+      "unit": "logCPM difference",
+      "libraries_per_group": 3,
+      "method": "Mean deposited logCPM for 2c minus mean for vehicle.",
+      "sha256": "d3615044a7ca8b876e40e8b9b91018a66d2c42a5616557397d0ebbeb8114b080"
+    },
+    "dataset": "GSE297984",
+    "limit": "LogCPM is a relative RNA measurement on a log scale. This difference is not a percentage. Donor pairing is unresolved. The two compounds were studied together.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "mouse-a1",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-markers",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Same dataset at two times, no independent replication"
+      },
+      {
+        "id": "human-a2-d6",
+        "reason": "Two genes for type I collagen in the same samples"
+      },
+      {
+        "id": "age-rna",
+        "reason": "Same gene, donor age vs a chemical comparison"
+      },
+      {
+        "id": "age-procollagen",
+        "reason": "Missing link · did protein production change in the 2c samples?"
+      },
+      {
+        "id": "h3k9me3",
+        "reason": "Same time point. A local effect at COL1A1 remains open"
+      },
+      {
+        "id": "h3k27me3",
+        "reason": "Same time point. A local effect at COL1A1 remains open"
+      }
+    ]
+  },
+  "human-a1-d14": {
+    "schema": "ihp.claim.v1",
+    "id": "human-a1-d14",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE297984_logCPM_2c_7c.csv.gz",
+    "population": "Human dermal fibroblasts in culture · age labels 56, 56 and 83",
+    "comparison": "2c (RepSox + tranylcypromine) vs DMSO",
+    "outcome": "COL1A1 RNA",
+    "day": 14,
+    "statement": "On day 14, mean COL1A1 RNA was 0.642 logCPM lower with 2c than with vehicle.",
+    "measurement": {
+      "value": -0.642,
+      "unit": "logCPM difference",
+      "libraries_per_group": 3,
+      "method": "Mean deposited logCPM for 2c minus mean for vehicle.",
+      "sha256": "d3615044a7ca8b876e40e8b9b91018a66d2c42a5616557397d0ebbeb8114b080"
+    },
+    "dataset": "GSE297984",
+    "limit": "LogCPM is a relative RNA measurement on a log scale. This difference is not a percentage. Donor pairing is unresolved. The two compounds were studied together.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "mouse-a1",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-markers",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Same dataset at two times, no independent replication"
+      },
+      {
+        "id": "human-a2-d14",
+        "reason": "Two genes for type I collagen in the same samples"
+      },
+      {
+        "id": "age-rna",
+        "reason": "Same gene, donor age vs a chemical comparison"
+      },
+      {
+        "id": "age-procollagen",
+        "reason": "Missing link · did protein production change in the 2c samples?"
+      }
+    ]
+  },
+  "mouse-a2": {
+    "schema": "ihp.claim.v1",
+    "id": "mouse-a2",
+    "pmid": "38322248",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/38322248/",
+    "doi": "10.3389/fragi.2023.1323194",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE231853_counts_TGFB.tsv.gz",
+    "population": "Mouse tail-tip fibroblasts in culture · Ercc1 mutant",
+    "comparison": "RepSox vs control",
+    "outcome": "Col1a2 RNA",
+    "day": null,
+    "statement": "Mean Col1a2 RNA was 46.87% lower in the RepSox group.",
+    "measurement": {
+      "value": -46.87,
+      "unit": "% change in mean CPM",
+      "groups": [
+        "TGFB_7–9 control",
+        "TGFB_10–12 RepSox"
+      ],
+      "means": [
+        18543.99,
+        9851.96
+      ],
+      "libraries_per_group": 3,
+      "gene_id": "ENSMUSG00000029661",
+      "method": "Counts per million summed gene counts per library. Compare arithmetic group means.",
+      "sha256": "58be4e85f3bfd373bceedcdbe1c6bbffba40ee42cd6384fc4323791fa0a15e8a"
+    },
+    "dataset": "GSE231853",
+    "limit": "Independent animal count and matching to clock samples are unknown. Relative RNA cannot tell us how much collagen protein was produced.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "rs-clock",
+        "reason": "Same study, separate measurements. Sample matching unknown"
+      },
+      {
+        "id": "human-a2-d6",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-a2-d14",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "mouse-a1",
+        "reason": "Two genes for type I collagen in the same samples"
+      }
+    ]
+  },
+  "human-a2-d6": {
+    "schema": "ihp.claim.v1",
+    "id": "human-a2-d6",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE297984_logCPM_2c_7c.csv.gz",
+    "population": "Human dermal fibroblasts in culture · age labels 56, 56 and 83",
+    "comparison": "2c (RepSox + tranylcypromine) vs DMSO",
+    "outcome": "COL1A2 RNA",
+    "day": 6,
+    "statement": "On day 6, mean COL1A2 RNA was 0.580 logCPM lower with 2c than with vehicle.",
+    "measurement": {
+      "value": -0.58,
+      "unit": "logCPM difference",
+      "libraries_per_group": 3,
+      "method": "Mean deposited logCPM for 2c minus mean for vehicle.",
+      "sha256": "d3615044a7ca8b876e40e8b9b91018a66d2c42a5616557397d0ebbeb8114b080"
+    },
+    "dataset": "GSE297984",
+    "limit": "LogCPM is a relative RNA measurement on a log scale. This difference is not a percentage. Donor pairing is unresolved. The two compounds were studied together.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "mouse-a2",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-markers",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a2-d14",
+        "reason": "Same dataset at two times, no independent replication"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Two genes for type I collagen in the same samples"
+      }
+    ]
+  },
+  "human-a2-d14": {
+    "schema": "ihp.claim.v1",
+    "id": "human-a2-d14",
+    "pmid": "40588563",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40588563/",
+    "doi": "10.1038/s44321-025-00265-9",
+    "origin": "IHP exploratory analysis",
+    "locator": "GSE297984_logCPM_2c_7c.csv.gz",
+    "population": "Human dermal fibroblasts in culture · age labels 56, 56 and 83",
+    "comparison": "2c (RepSox + tranylcypromine) vs DMSO",
+    "outcome": "COL1A2 RNA",
+    "day": 14,
+    "statement": "On day 14, mean COL1A2 RNA was 0.753 logCPM lower with 2c than with vehicle.",
+    "measurement": {
+      "value": -0.753,
+      "unit": "logCPM difference",
+      "libraries_per_group": 3,
+      "method": "Mean deposited logCPM for 2c minus mean for vehicle.",
+      "sha256": "d3615044a7ca8b876e40e8b9b91018a66d2c42a5616557397d0ebbeb8114b080"
+    },
+    "dataset": "GSE297984",
+    "limit": "LogCPM is a relative RNA measurement on a log scale. This difference is not a percentage. Donor pairing is unresolved. The two compounds were studied together.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": [],
+    "links": [
+      {
+        "id": "mouse-a2",
+        "reason": "Similar gene in another species. Different treatment and units prevent direct comparison"
+      },
+      {
+        "id": "human-markers",
+        "reason": "Same paper, different readout"
+      },
+      {
+        "id": "human-a2-d6",
+        "reason": "Same dataset at two times, no independent replication"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Two genes for type I collagen in the same samples"
+      }
+    ]
+  },
+  "age-procollagen": {
+    "schema": "ihp.claim.v1",
+    "id": "age-procollagen",
+    "pmid": "16723701",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/16723701/",
+    "doi": "10.2353/ajpath.2006.051302",
+    "origin": "Author report",
+    "locator": "Abstract · cultured fibroblasts and skin sections",
+    "population": "Human dermal fibroblasts in culture",
+    "comparison": "Ages 18–29 vs 80 and older",
+    "outcome": "Type I procollagen",
+    "day": null,
+    "statement": "Cells from older donors produced less type I procollagen, a precursor of collagen.",
+    "measurement": {
+      "groups": [
+        "18–29",
+        "80+"
+      ],
+      "means": [
+        82,
+        56
+      ],
+      "unit": "ng/mL"
+    },
+    "dataset": null,
+    "limit": "The culture result cannot establish an adult COL1A1 RNA trend or a causal effect in intact skin.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "production",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "age-collagen",
+        "reason": "Different studies measured a precursor and broader collagen synthesis"
+      },
+      {
+        "id": "age-rna",
+        "reason": "RNA carries instructions. Protein production is a separate measurement"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Missing link · did protein production change in the 2c samples?"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Missing link · did protein production change in the 2c samples?"
+      },
+      {
+        "id": "cell-protein",
+        "reason": "Different comparisons involving collagen precursors"
+      }
+    ]
+  },
+  "age-collagen": {
+    "schema": "ihp.claim.v1",
+    "id": "age-collagen",
+    "pmid": "7818281",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/7818281/",
+    "doi": "10.1007/bf00371799",
+    "origin": "Author report",
+    "locator": "Abstract · collagen synthesized in vitro",
+    "population": "Human skin fibroblasts in culture",
+    "comparison": "Young vs older donors",
+    "outcome": "Collagen synthesis",
+    "day": null,
+    "statement": "Younger and older donor groups produced similar amounts of collagen in culture.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "The broader collagen measurement differs from type I procollagen. Similar values alone cannot prove equivalence.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "age",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "age-procollagen",
+        "reason": "Different studies measured a precursor and broader collagen synthesis"
+      }
+    ]
+  },
+  "age-rna": {
+    "schema": "ihp.claim.v1",
+    "id": "age-rna",
+    "pmid": "28475575",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/28475575/",
+    "doi": "10.1371/journal.pone.0175657",
+    "origin": "Author report",
+    "locator": "Figures 7–8 and discussion",
+    "population": "Cultured human dermal fibroblasts",
+    "comparison": "Three donor age groups",
+    "outcome": "COL1A1 RNA",
+    "day": null,
+    "statement": "COL1A1 RNA did not consistently rise or fall across the three donor age groups.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "Thirty donors aged 19–66. Paired skin sites do not double the donor count.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "age",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "skin-rna",
+        "reason": "Isolated cells and whole skin contain different mixtures of cells"
+      },
+      {
+        "id": "age-procollagen",
+        "reason": "RNA carries instructions. Protein production is a separate measurement"
+      },
+      {
+        "id": "human-a1-d6",
+        "reason": "Same gene, donor age vs a chemical comparison"
+      },
+      {
+        "id": "human-a1-d14",
+        "reason": "Same gene, donor age vs a chemical comparison"
+      },
+      {
+        "id": "donor-replication",
+        "reason": "Same question about donor age, different genes. COL1A1 was not among the six replicated genes"
+      }
+    ]
+  },
+  "skin-rna": {
+    "schema": "ihp.claim.v1",
+    "id": "skin-rna",
+    "pmid": "39199288",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/39199288/",
+    "doi": "10.3390/biom14080900",
+    "origin": "Author report",
+    "locator": "Figure 1G",
+    "population": "Human skin",
+    "comparison": "Older vs younger skin",
+    "outcome": "COL1A1 RNA",
+    "day": null,
+    "statement": "Older skin showed lower COL1A1 RNA at three sites.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "Whole skin contains multiple cell types. This cannot isolate the contribution of fibroblasts.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "age-rna",
+        "reason": "Isolated cells and whole skin contain different mixtures of cells"
+      },
+      {
+        "id": "skin-source",
+        "reason": "Whole skin mixes cell types. The six-gene result does not identify the source of COL1A1"
+      }
+    ]
+  },
+  "cell-rna": {
+    "schema": "ihp.claim.v1",
+    "id": "cell-rna",
+    "pmid": "18787532",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/18787532/",
+    "doi": "10.1038/jid.2008.253",
+    "origin": "Author report",
+    "locator": "Abstract · mRNA and protein in culture",
+    "population": "Cultured human dermal fibroblasts",
+    "comparison": "Keratinocyte exposure vs control",
+    "outcome": "Pro-α1(I) RNA",
+    "day": null,
+    "statement": "Pro-α1(I) RNA was lower in fibroblasts exposed to keratinocyte-conditioned medium.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This comparison concerns cell interactions. Donor age was not the exposure of interest.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "expression",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "cell-protein",
+        "reason": "Same study measured both RNA and protein"
+      }
+    ]
+  },
+  "cell-protein": {
+    "schema": "ihp.claim.v1",
+    "id": "cell-protein",
+    "pmid": "18787532",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/18787532/",
+    "doi": "10.1038/jid.2008.253",
+    "origin": "Author report",
+    "locator": "Abstract · mRNA and protein in culture",
+    "population": "Cultured human dermal fibroblasts",
+    "comparison": "Keratinocyte exposure vs control",
+    "outcome": "Pro-α1(I) protein",
+    "day": null,
+    "statement": "Pro-α1(I) protein was lower in fibroblasts exposed to keratinocyte-conditioned medium.",
+    "measurement": null,
+    "dataset": null,
+    "limit": "This comparison concerns cell interactions. Donor age was not the exposure of interest.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "production",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "cell-rna",
+        "reason": "Same study measured both RNA and protein"
+      },
+      {
+        "id": "age-procollagen",
+        "reason": "Different comparisons involving collagen precursors"
+      }
+    ]
+  },
+  "donor-replication": {
+    "schema": "ihp.claim.v1",
+    "id": "donor-replication",
+    "pmid": "43158939",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43158939/",
+    "doi": "10.1007/s10522-026-10551-9",
+    "origin": "Author report",
+    "locator": "Abstract · replication and cell source analysis",
+    "population": "Cultured skin fibroblasts · independent cohort of 111 adult donors",
+    "comparison": "Gene expression across donor ages",
+    "outcome": "Gene expression and donor age",
+    "day": null,
+    "statement": "Six of ten candidate genes met the replication criteria in cultured skin fibroblasts.",
+    "measurement": {
+      "tested": 10,
+      "replicated": 6,
+      "genes": [
+        "NEFH",
+        "CDH10",
+        "OLFM1",
+        "PTPRB",
+        "FGF9",
+        "KCNJ8"
+      ]
+    },
+    "dataset": null,
+    "limit": "A donor age association in culture cannot establish which cells contribute the signal in intact skin.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "age",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "skin-source",
+        "reason": "The same six genes examined in culture and intact skin"
+      },
+      {
+        "id": "age-rna",
+        "reason": "Same question about donor age, different genes. COL1A1 was not among the six replicated genes"
+      }
+    ]
+  },
+  "skin-source": {
+    "schema": "ihp.claim.v1",
+    "id": "skin-source",
+    "pmid": "43158939",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43158939/",
+    "doi": "10.1007/s10522-026-10551-9",
+    "origin": "Author report",
+    "locator": "Abstract · replication and cell source analysis",
+    "population": "Intact skin single-cell datasets · three and twelve donors",
+    "comparison": "Cell types contributing the six gene signals",
+    "outcome": "Cell source in intact skin",
+    "day": null,
+    "statement": "None of the six genes met the combined criterion for a fibroblast source in intact skin.",
+    "measurement": {
+      "predominantly_other_cells": [
+        "OLFM1",
+        "PTPRB",
+        "KCNJ8"
+      ],
+      "unresolved": [
+        "NEFH",
+        "CDH10",
+        "FGF9"
+      ]
+    },
+    "dataset": null,
+    "limit": "Three sources remained unresolved. This does not rule out a fibroblast contribution.",
+    "graph": {
+      "id": "IHP-COL1",
+      "edge": "profiles",
+      "relation": "context_only"
+    },
+    "review": "unreviewed",
+    "confidence": null,
+    "corrections": null,
+    "links": [
+      {
+        "id": "donor-replication",
+        "reason": "The same six genes examined in culture and intact skin"
+      },
+      {
+        "id": "skin-rna",
+        "reason": "Whole skin mixes cell types. The six-gene result does not identify the source of COL1A1"
+      }
+    ]
+  }
+}
