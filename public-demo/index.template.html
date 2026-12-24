@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Does a younger clock mean younger skin? · The Incomplete Human Project</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081821;color:#ecf5f4;font:16px/1.53 system-ui,sans-serif}main{width:min(1120px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #28414b}header b{display:flex;align-items:center;gap:12px}a{color:#8de4d8;text-underline-offset:4px}h1{font:normal clamp(36px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:14px 0}h2{font-size:clamp(21px,2.4vw,31px);line-height:1.25;letter-spacing:-.025em;margin:12px 0}p{color:#c3d4db}small{color:#83d9ce;letter-spacing:.11em;font-size:12px;font-weight:650}#intro{padding:36px 0 14px}#intro p{max-width:730px;font-size:18px}button,select{font:inherit;color:inherit;border:1px solid #36535d;border-radius:8px;padding:12px;background:#112a35;cursor:pointer}button:hover,button[aria-current=true]{border-color:#f8c56a;color:#ffda91;background:#272e2e}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}nav button{text-align:left}nav span{display:block;font-size:12px;color:#a8c3cd}article{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:#102630;padding:clamp(18px,3vw,36px);border:1px solid #284852;border-radius:16px}aside{border-left:1px solid #35525c;padding-left:24px}#limits{border-left:3px solid #efba64;padding:4px 14px;color:#ffdfad}#links{display:grid;gap:9px;margin-top:12px}#links button{text-align:left;font-size:14px}#links strong{display:block;color:#8be1d5;margin-bottom:4px}#viz{width:100%;display:block;max-height:164px}#refs{overflow-wrap:anywhere}select{width:100%;margin:12px 0 20px}footer{font-size:14px;justify-content:flex-start}details{margin:14px 0}summary{cursor:pointer;color:#8de4d8}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}article>*{min-width:0}
+@media(max-width:740px){article{grid-template-columns:1fr}aside{border:0;padding:0}nav{grid-template-columns:1fr 1fr}header{font-size:14px}#intro{padding-top:24px}}
+</style>
+<main><header><b><svg width="32" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4C10 20 30 20 30 36M30 4C30 20 10 20 10 36M13 10H27M13 30H27" stroke="#83d9ce" stroke-width="3" fill="none"/><circle cx="20" cy="20" r="4" fill="#ffca73"/></svg>The Incomplete Human Project</b><a href="https://github.com/relaxInStyle/incomplete-human">Project on GitHub ↗</a></header>
+<section id="intro"><small>RESEARCH DEMO　 /　 REPSOX &amp; COLLAGEN</small><h1>Does a younger clock mean younger skin?</h1><p>Follow four observations from a mouse cell to human skin. Each step asks what the researchers actually measured and what we still need to learn.</p></section>
+<nav aria-label="Guided investigation"></nav>
+<article><section aria-live="polite"><small id="kind"></small><h2 id="finding"></h2><p id="model"></p><svg id="viz" viewBox="0 0 440 148" role="img"></svg><p id="guide"></p><p id="limits"></p><div id="refs"></div></section>
+<aside><small>FOLLOW A CONNECTION</small><p>These links compare findings. A shared topic alone cannot establish cause and effect.</p><div id="links"></div></aside></article>
+<p><label for="pick">Explore all <span id="total"></span> observations</label><select id="pick"></select></p>
+<details><summary>Inspect the selected JSON record</summary><pre id="raw"></pre></details>
+<footer>Unreviewed research preview · No clinical advice · No tracking or sign-in <a href="https://github.com/relaxInStyle/incomplete-human/issues">Report a correction ↗</a><a href="source.zip" download>Demo source ↓</a><a href="RIGHTS.md">Reuse terms</a><a href="LICENSE">AGPLv3</a><a href="DATA_LICENSE.md">CC BY 4.0 · IHP annotations</a><a href="COMMERCIAL_RECIPROCITY.md">Voluntary 1% pledge</a><a href="PRIVACY_POLICY.md">Privacy</a></footer></main>
+<script>
+const claims=/*RECORDS*/;
+const $=id=>document.getElementById(id);
+const steps=[["rs-clock","Clock","Mouse cells"],["mouse-a1","Collagen RNA","Mouse cells"],["human-a1-d6","Two compounds","Human cells"],["age-procollagen","Protein","Different human study"]];
+function go(id){location.hash=id}
+function add(p,tag,text){let el=document.createElement(tag);el.textContent=text;p.append(el);return el}
+steps.forEach(([id,title,sub],i)=>{let b=add(document.querySelector("nav"),"button","0"+(i+1)+"　"+title);add(b,"span",sub);b.onclick=()=>go(id);b.dataset.key=id});
+for(const c of Object.values(claims))add($("pick"),"option",[c.outcome,c.population,c.day?"Day "+c.day:"",c.pmid].filter(Boolean).join(" · ")).value=c.id;
+$("pick").onchange=e=>go(e.target.value);
+$("total").textContent=Object.keys(claims).length;
+function diagram(c){
+ const svg=$("viz"),m=c.measurement;
+ svg.replaceChildren();
+ function shape(tag,attrs,label=""){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)n.setAttribute(k,attrs[k]);n.textContent=label;svg.append(n)}
+ const text=(x,y,t,color="#e8faf7")=>shape("text",{x,y,fill:color,"font-size":15},t);
+ const vals=m?.means||m?.medians;
+ if(vals){
+ const unit=m.means&&c.dataset?"CPM":m.unit;
+ const summary=m.groups.map((g,i)=>g+" "+vals[i]+" "+unit);
+ svg.setAttribute("aria-label",summary.join(", "));
+ vals.forEach((v,i)=>{text(4,24+67*i,summary[i]);shape("rect",{x:4,y:36+i*67,width:415*v/Math.max(...vals),height:15,rx:6,fill:i?"#f5c273":"#77d8cc"})});
+ }else if(c.dataset){
+ svg.setAttribute("aria-label",c.statement);
+ text(5,34,"Difference from vehicle · logCPM");shape("path",{d:"M 390 48 V 108",stroke:"#aac3cd"});shape("rect",{x:390+m.value*400,y:61,width:-m.value*400,height:24,rx:5,fill:"#f5c273"});text(383,130,"0");text(390+m.value*400,108,m.value.toFixed(3));
+ }else{
+ svg.setAttribute("aria-label","Illustration of linked observations. No numeric scale.");
+ for(let i=0;i<24;i++){let x=12+i*18,y=71+39*Math.sin(i*.39);shape("line",{x1:x,y1:y,x2:x,y2:142-y,stroke:"#38636a","stroke-width":2});for(let j of [0,1])shape("circle",{cx:x,cy:j?y:142-y,r:4.6,fill:j?"#82d7cd":"#99b5db"});if(i%5===2)shape("circle",{cx:x,cy:y-11,r:4,fill:"#f5c273"})}
+ text(5,144,"Illustration only · no numeric scale","#a6c2cc")}
+}
+function render(){
+ const id=location.hash.slice(1),c=Object.hasOwn(claims,id)?claims[id]:claims["rs-clock"];
+ $("pick").value=c.id;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.key===c.id)));
+ $("kind").textContent=c.origin.toUpperCase()+"　 /　 UNREVIEWED";
+ $("finding").textContent=c.statement;$("model").textContent=[c.population,c.comparison].filter(Boolean).join(" · ");
+ diagram(c);$("guide").textContent=c.dataset?"RNA carries genetic instructions. These comparisons use three RNA libraries per group. "+c.measurement.method:c.id==="age-procollagen"?"This study compared donor ages. It cannot tell us what RepSox did to protein production.":"";
+ $("limits").textContent=c.limit;$("refs").replaceChildren();
+ function link(label,url){const a=add($("refs"),"a",label+" ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer"}
+ link("PubMed "+c.pmid,c.pubmed);add($("refs"),"p",c.locator);
+ if(c.dataset)link(c.dataset,"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc="+c.dataset);
+ $("links").replaceChildren();
+ for(const l of c.links){const b=add($("links"),"button","");add(b,"strong",claims[l.id].outcome+" →");add(b,"span",l.reason);b.onclick=()=>go(l.id)}
+ $("raw").textContent=JSON.stringify(c,null,2);
+}
+window.onhashchange=render;render()
+</script></html>

@@ -23,4 +23,10 @@ Read the [contribution guide](CONTRIBUTING.md) before posting. Use only public, 
 
 [Founding vision](VISION.md) · [Architecture and decisions](DESIGN.md) · [Roadmap](STATUS.md) · [Security](SECURITY.md)
 
-[Reuse and licensing status](RIGHTS.md)
+## License and support
+
+Original IHP software uses [AGPL-3.0-only](LICENSE). Designated original scientific annotations use [CC BY 4.0](DATA_LICENSE.md). Third-party material retains its own terms. Read the [scope and contribution terms](RIGHTS.md).
+
+Commercial users are invited to join our [voluntary 1% pledge](COMMERCIAL_RECIPROCITY.md). Contributions confer no influence over findings.
+
+[Build the standalone research demo](public-demo/README.md) · [Demo privacy](PRIVACY_POLICY.md)
